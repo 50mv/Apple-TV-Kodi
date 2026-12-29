@@ -27,7 +27,7 @@
 
 ## Install
 
-1. Download [`skin.orchard.animes-0.4.11.zip`](skin.orchard.animes-0.4.11.zip) ("Download raw file" button). Do not unzip it.
+1. Download the `skin.orchard.animes-….zip` file from the [latest release](https://github.com/50mv/Apple-TV-Kodi/releases/latest) (not the "Source code" files). Do not unzip it.
 2. In Kodi, go to **Settings → System → Add-ons** and turn on **Unknown sources**.
 3. Go to **Settings → Add-ons → Install from zip file** and pick the file.
 4. Accept the skin change.
