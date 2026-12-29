@@ -1,4 +1,4 @@
-# Orchard Animés
+# Orchard Animes
 
 **A Kodi 21 skin inspired by the Apple TV app, with an anime section kept apart from TV shows.**
 
