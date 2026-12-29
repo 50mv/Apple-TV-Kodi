@@ -56,7 +56,7 @@ Kodi 21.3 on Linux. Not tested on Windows, Android or Kodi 22.
 
 ## Credits and licences
 
-- **[Orchard](https://github.com/aznmm/Apple-TV-Kodi)** by aznmm: the skin this one is based on. Its original README is in [README-Orchard.md](README-Orchard.md).
+- **[Orchard](https://github.com/aznmm/Apple-TV-Kodi)** by aznmm: the skin this one is based on. Its original README is kept in [README-Orchard.md](README-Orchard.md); the add-on repository it describes is on aznmm's side, not here.
 - **Estuary** by phil65 and Ichabod Fletchman (Team Kodi): the skin Orchard is built on.
 - **Inter** typeface: SIL Open Font License 1.1.
 
