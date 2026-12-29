@@ -1,6 +1,6 @@
 # Orchard Animes
 
-**A Kodi 21 skin inspired by the Apple TV app, with an anime section kept apart from TV shows.**
+**A Kodi 21 and 22 skin inspired by the Apple TV app, with an anime section kept apart from TV shows.**
 
 ![Home](screenshots/home.png)
 
@@ -53,7 +53,10 @@ Go to **Settings → Skin settings → Main menu items**, and turn off **Animés
 
 ## Tested on
 
-Kodi 21.3 on Linux. Not tested on Windows, Android or Kodi 22.
+- **Kodi 22** (pre-release) on Linux: in everyday use.
+- **Kodi 21.3** on Linux: each version is tested on it.
+
+Not tested on Windows or Android.
 
 ## Credits and licences
 
