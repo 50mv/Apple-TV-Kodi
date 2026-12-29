@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<smartplaylist type="tvshows">
+    <name>series featured</name>
+    <match>all</match>
+    <rule field="path" operator="doesnotcontain">
+        <value>/Anime</value>
+    </rule>
+    <rule field="path" operator="doesnotcontain">
+        <value>/Animé</value>
+    </rule>
+    <rule field="path" operator="doesnotcontain">
+        <value>\Anime</value>
+    </rule>
+    <rule field="path" operator="doesnotcontain">
+        <value>\Animé</value>
+    </rule>
+    <rule field="numepisodes" operator="greaterthan">
+        <value>0</value>
+    </rule>
+    <limit>8</limit>
+    <order direction="descending">random</order>
+</smartplaylist>

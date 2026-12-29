@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Seasons of a show, or films of a collection.
+     Shown here instead of the library window, so there is no ".." entry whatever Kodi's "Show parent folder items" says. -->
+<window type="window" id="1120">
+	<defaultcontrol always="false">1252</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>OrchardMediaBackground</include>
+		<control type="group">
+			<include>OrchardViewAnim</include>
+			<control type="panel" id="1252">
+				<left>40</left>
+				<top>130</top>
+				<width>1840</width>
+				<height>950</height>
+				<onup>noop</onup>
+				<ondown>noop</ondown>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<preloaditems>2</preloaditems>
+				<onclick condition="String.IsEqual(ListItem.DBType,season)">SetProperty(OrchardSeasonPath,$INFO[ListItem.FolderPath],home)</onclick>
+				<onclick condition="String.IsEqual(ListItem.DBType,season)">SetProperty(OrchardSeasonTitle,$ESCINFO[ListItem.Label],home)</onclick>
+				<onclick condition="String.IsEqual(ListItem.DBType,season)">SetProperty(OrchardFirst1121,1,home)</onclick>
+				<onclick condition="String.IsEqual(ListItem.DBType,season)">ActivateWindow(1121)</onclick>
+				<onclick condition="String.IsEqual(ListItem.DBType,movie)">Action(Info)</onclick>
+				<include content="HomeRow_poster">
+					<param name="id" value="1252" />
+				</include>
+				<content target="videos">$INFO[Window(home).Property(OrchardFolderPath)]</content>
+			</control>
+		</control>
+		<control type="group">
+			<left>80</left>
+			<top>48</top>
+			<control type="label">
+				<width>1300</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>o_title3</font>
+				<shadowcolor>text_shadow</shadowcolor>
+				<label>$INFO[Window(home).Property(OrchardFolderTitle)]</label>
+			</control>
+			<control type="label">
+				<top>64</top>
+				<width>1300</width>
+				<height>34</height>
+				<font>o_caption1</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Container(1252).NumItems]$VAR[OrchardFolderKind, ]</label>
+			</control>
+		</control>
+		<include>OrchardClock</include>
+	</controls>
+</window>

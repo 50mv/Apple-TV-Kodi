@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard product page for a movie, show, season or episode, in the style of the Apple TV app.
+     Top: key art, title, facts, description and actions. Below: Seasons / Episodes / Collection, then Cast & Crew. -->
+<window>
+	<defaultcontrol always="true">5000</defaultcontrol>
+	<onload>SetProperty(infobackground,$ESCINFO[ListItem.Art(fanart)],home)</onload>
+	<onload>ClearProperty(OrchardInfoDown,home)</onload>
+	<onload>ClearProperty(OrchardInfoSetup,home)</onload>
+	<onload>ClearProperty(OrchardResume,home)</onload>
+	<onunload>ClearProperty(infobackground,home)</onunload>
+	<controls>
+		<!-- key art -->
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="350">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<texture>special://skin/extras/wallpaper.jpg</texture>
+			</control>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<fadetime>400</fadetime>
+				<texture background="true">$VAR[OrchardFanart]</texture>
+			</control>
+			<control type="image">
+				<width>1500</width>
+				<height>1080</height>
+				<texture>orchard/gradients/left.png</texture>
+			</control>
+			<control type="image">
+				<top>260</top>
+				<width>1920</width>
+				<height>820</height>
+				<texture>orchard/gradients/bottom.png</texture>
+			</control>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<texture colordiffuse="B8000000">orchard/white.png</texture>
+				<visible>!String.IsEmpty(Window(home).Property(OrchardInfoDown))</visible>
+				<animation effect="fade" time="400">VisibleChange</animation>
+			</control>
+		</control>
+
+		<!-- which episode the main button of a show plays; off-screen but always visible, a hidden list is not refreshed -->
+		<control type="list" id="5221">
+			<description>episode in progress, last watched first</description>
+			<left>-100</left>
+			<top>0</top>
+			<width>10</width>
+			<height>10</height>
+			<itemlayout width="10" height="10" />
+			<focusedlayout width="10" height="10" />
+			<content target="videos">$VAR[InfoEpisodesOfShow]?xsp=%7B%22rules%22%3A%7B%22and%22%3A[%7B%22field%22%3A%22inprogress%22%2C%22operator%22%3A%22true%22%2C%22value%22%3A[]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22lastplayed%22%2C%22direction%22%3A%22descending%22%7D%2C%22limit%22%3A1%7D</content>
+		</control>
+		<control type="list" id="5222">
+			<description>first unwatched episode, specials aside</description>
+			<left>-100</left>
+			<top>0</top>
+			<width>10</width>
+			<height>10</height>
+			<itemlayout width="10" height="10" />
+			<focusedlayout width="10" height="10" />
+			<content target="videos">$VAR[InfoEpisodesOfShow]?xsp=%7B%22rules%22%3A%7B%22and%22%3A[%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A[%220%22]%7D%2C%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A[%220%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%2C%22limit%22%3A1%7D</content>
+		</control>
+		<control type="list" id="5223">
+			<description>first episode</description>
+			<left>-100</left>
+			<top>0</top>
+			<width>10</width>
+			<height>10</height>
+			<itemlayout width="10" height="10" />
+			<focusedlayout width="10" height="10" />
+			<content target="videos">$VAR[InfoEpisodesOfShow]?xsp=%7B%22rules%22%3A%7B%22and%22%3A[%7B%22field%22%3A%22season%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A[%220%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%2C%22limit%22%3A1%7D</content>
+		</control>
+		<control type="list" id="5224">
+			<description>episodes of that season up to the one to play: their number is its position</description>
+			<left>-100</left>
+			<top>0</top>
+			<width>10</width>
+			<height>10</height>
+			<itemlayout width="10" height="10" />
+			<focusedlayout width="10" height="10" />
+			<content target="videos">$VAR[InfoEpisodesUpTo]</content>
+		</control>
+		<control type="list" id="5225">
+			<description>episodes before it: their number is its index in the row</description>
+			<left>-100</left>
+			<top>0</top>
+			<width>10</width>
+			<height>10</height>
+			<itemlayout width="10" height="10" />
+			<focusedlayout width="10" height="10" />
+			<content target="videos">$VAR[InfoEpisodesBefore]</content>
+		</control>
+		<control type="list" id="5226">
+			<description>episodes after the one to resume, queued behind it</description>
+			<left>-100</left>
+			<top>0</top>
+			<width>10</width>
+			<height>10</height>
+			<itemlayout width="10" height="10" />
+			<focusedlayout width="10" height="10" />
+			<content target="videos">$VAR[InfoEpisodesAfter]</content>
+		</control>
+		<control type="group" id="5900">
+			<animation effect="fade" start="0" end="100" time="400" delay="100">WindowOpen</animation>
+			<animation effect="slide" start="0,30" end="0,0" time="450" delay="100" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<!-- scroll: rows section, then cast below a media row -->
+			<animation effect="slide" end="0,-655" time="450" tween="cubic" easing="out" condition="!String.IsEmpty(Window(home).Property(OrchardInfoDown))">Conditional</animation>
+			<animation effect="slide" end="0,-330" time="450" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(OrchardInfoDown),2) + Control.IsVisible(5212)">Conditional</animation>
+			<animation effect="slide" end="0,-500" time="450" tween="cubic" easing="out" condition="Control.HasFocus(50) + Control.IsVisible(5213)">Conditional</animation>
+
+			<control type="group">
+				<left>80</left>
+				<animation effect="fade" start="100" end="0" time="300" condition="!String.IsEmpty(Window(home).Property(OrchardInfoDown))">Conditional</animation>
+				<!-- title art, or the title in large type -->
+				<control type="image">
+					<top>190</top>
+					<width>760</width>
+					<height>280</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>300</fadetime>
+					<texture background="true">$VAR[OrchardClearlogo]</texture>
+				</control>
+				<control type="label" id="5101">
+					<include>HiddenObject</include>
+					<label>$VAR[OrchardClearlogo]</label>
+				</control>
+				<control type="label">
+					<top>300</top>
+					<width>1300</width>
+					<height>180</height>
+					<aligny>bottom</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<font>o_title1</font>
+					<label>$VAR[OrchardTitle]</label>
+					<visible>String.IsEmpty(Control.GetLabel(5101))</visible>
+				</control>
+
+				<!-- same order as the Apple TV product page: kind, genre and rating; description; year, length and formats -->
+				<control type="grouplist" id="5300">
+					<top>494</top>
+					<width>1200</width>
+					<height>40</height>
+					<orientation>horizontal</orientation>
+					<itemgap>14</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>auto</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>o_body_m</font>
+						<textcolor>F2FFFFFF</textcolor>
+						<label>$VAR[InfoKindLine]</label>
+					</control>
+					<include content="InfoBadge">
+						<param name="label" value="$VAR[OrchardRating]" />
+						<param name="visible" value="!String.IsEmpty(ListItem.Mpaa)" />
+					</include>
+				</control>
+				<control type="textbox">
+					<top>544</top>
+					<width>900</width>
+					<height>84</height>
+					<font>o_body</font>
+					<textcolor>D9FFFFFF</textcolor>
+					<label>$VAR[OrchardPlot]</label>
+					<autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+				</control>
+				<control type="grouplist" id="5301">
+					<top>638</top>
+					<width>1200</width>
+					<height>40</height>
+					<orientation>horizontal</orientation>
+					<itemgap>14</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>auto</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>o_caption1</font>
+						<textcolor>CCFFFFFF</textcolor>
+						<label>$VAR[InfoFactsLine]</label>
+					</control>
+					<include content="InfoBadge">
+						<param name="label" value="$VAR[InfoResolutionBadge]" />
+						<param name="visible" value="!String.IsEmpty(ListItem.VideoResolution)" />
+					</include>
+					<include content="InfoBadge">
+						<param name="label" value="$VAR[InfoHdrBadge]" />
+						<param name="visible" value="!String.IsEmpty(ListItem.HdrType)" />
+					</include>
+					<include content="InfoBadge">
+						<param name="label" value="$VAR[InfoAudioBadge]" />
+						<param name="visible" value="!String.IsEmpty(ListItem.AudioChannels)" />
+					</include>
+				</control>
+				<control type="textbox">
+					<left>1300</left>
+					<top>700</top>
+					<width>460</width>
+					<height>140</height>
+					<font>o_small</font>
+					<textcolor>F2FFFFFF</textcolor>
+					<label>$VAR[InfoStarring]$VAR[InfoDirectedBy]</label>
+				</control>
+
+				<!-- actions -->
+				<control type="grouplist" id="5000">
+					<top>690</top>
+					<width>1500</width>
+					<height>110</height>
+					<orientation>horizontal</orientation>
+					<itemgap>22</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<onup>noop</onup>
+					<ondown condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5212).NumItems,0)">5212</ondown>
+					<ondown condition="![String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5212).NumItems,0)]">5200</ondown>
+					<!-- shows: play the right episode; the rest: browse on the skin's own pages (1120, 1121), so Back leads to the page the user came from -->
+					<control type="radiobutton" id="5008">
+						<onfocus>ClearProperty(OrchardInfoDown,home)</onfocus>
+						<include content="OrchardPillFlat">
+							<param name="height" value="76" />
+						</include>
+						<animation effect="zoom" start="100" end="106" time="200" tween="cubic" easing="out" center="auto" condition="Control.HasFocus(5008) | !String.IsEmpty(Window(home).Property(OrchardInfoSetup))">Conditional</animation>
+						<width>430</width>
+						<top>10</top>
+						<align>center</align>
+						<textoffsetx>52</textoffsetx>
+						<label>$VAR[InfoShowButtonLabel]</label>
+						<radioposx>42</radioposx>
+						<radioposy>24</radioposy>
+						<radiowidth>28</radiowidth>
+						<radioheight>28</radioheight>
+						<textureradioofffocus colordiffuse="focus_text">orchard/side/play.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="white">orchard/side/play.png</textureradiooffnofocus>
+						<textureradioonfocus colordiffuse="focus_text">orchard/side/play.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="white">orchard/side/play.png</textureradioonnofocus>
+						<onclick>SetProperty(OrchardFolderTitle,$ESCVAR[OrchardTitle],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,set) | [String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + !Integer.IsGreater(Container(5223).NumItems,0)]">SetProperty(OrchardFolderPath,$VAR[InfoBrowsePath],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,season)">SetProperty(OrchardSeasonPath,$VAR[InfoBrowsePath],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,season)">SetProperty(OrchardSeasonTitle,$ESCINFO[ListItem.Label],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set) | [String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + !Integer.IsGreater(Container(5223).NumItems,0)]">Dialog.Close(movieinformation)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,set) | [String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + !Integer.IsGreater(Container(5223).NumItems,0)]">SetProperty(OrchardFirst1120,1,home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,set) | [String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + !Integer.IsGreater(Container(5223).NumItems,0)]">ActivateWindow(1120)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,season)">SetProperty(OrchardFirst1121,1,home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,season)">ActivateWindow(1121)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0) + !Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlay,$ESCINFO[Container(5221).ListItem.FileNameAndPath],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0) + Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlay,$ESCINFO[Container(5221).ListItem.FileNameAndPath],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0) + Skin.HasSetting(orchard_autonext)">SetProperty(OrchardResume,button,home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + Integer.IsGreater(Container(5222).NumItems,0) + !Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlay,$ESCINFO[Container(5222).ListItem.FileNameAndPath],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + Integer.IsGreater(Container(5222).NumItems,0) + Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlay,videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5222).ListItem.Season]/,home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + Integer.IsGreater(Container(5223).NumItems,0) + !Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlay,$ESCINFO[Container(5223).ListItem.FileNameAndPath],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + Integer.IsGreater(Container(5223).NumItems,0) + Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlay,videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5223).ListItem.Season]/,home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + [Integer.IsGreater(Container(5221).NumItems,0) | Integer.IsGreater(Container(5222).NumItems,0) | Integer.IsGreater(Container(5223).NumItems,0)] + Skin.HasSetting(orchard_autonext)">SetProperty(OrchardPlayOffset,$INFO[Container(5224).NumItems],home)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + [Integer.IsGreater(Container(5221).NumItems,0) | Integer.IsGreater(Container(5222).NumItems,0) | Integer.IsGreater(Container(5223).NumItems,0)] + ![String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0) + Skin.HasSetting(orchard_autonext)]">Dialog.Close(all,true)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0) + !Skin.HasSetting(orchard_autonext)">PlayMedia($ESCINFO[Window(home).Property(OrchardPlay)],resume)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + [Integer.IsGreater(Container(5221).NumItems,0) | Integer.IsGreater(Container(5222).NumItems,0) | Integer.IsGreater(Container(5223).NumItems,0)] + !Integer.IsGreater(Container(5221).NumItems,0) + !Skin.HasSetting(orchard_autonext)">PlayMedia($ESCINFO[Window(home).Property(OrchardPlay)],noresume)</onclick>
+						<onclick condition="String.IsEqual(ListItem.DBType,tvshow) + [Integer.IsGreater(Container(5221).NumItems,0) | Integer.IsGreater(Container(5222).NumItems,0) | Integer.IsGreater(Container(5223).NumItems,0)] + !Integer.IsGreater(Container(5221).NumItems,0) + Skin.HasSetting(orchard_autonext)">PlayMedia($ESCINFO[Window(home).Property(OrchardPlay)],isdir,playoffset=$INFO[Window(home).Property(OrchardPlayOffset)],noresume)</onclick>
+						<visible>[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)]</visible>
+					</control>
+					<control type="radiobutton" id="8">
+						<onfocus>ClearProperty(OrchardInfoDown,home)</onfocus>
+						<include content="OrchardPill">
+							<param name="height" value="76" />
+						</include>
+						<width>350</width>
+						<top>10</top>
+						<align>center</align>
+						<textoffsetx>52</textoffsetx>
+						<label>$VAR[InfoPlayButtonLabel]</label>
+						<radioposx>42</radioposx>
+						<radioposy>24</radioposy>
+						<radiowidth>28</radiowidth>
+						<radioheight>28</radioheight>
+						<textureradioofffocus colordiffuse="focus_text">orchard/side/play.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="white">orchard/side/play.png</textureradiooffnofocus>
+						<textureradioonfocus colordiffuse="focus_text">orchard/side/play.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="white">orchard/side/play.png</textureradioonnofocus>
+						<visible>![[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)]]</visible>
+					</control>
+					<include content="InfoRoundButton">
+						<param name="id" value="11" />
+						<param name="icon" value="icons/infodialogs/trailer.png" />
+						<param name="label" value="$LOCALIZE[20410]" />
+						<param name="visible" value="!String.IsEmpty(ListItem.Trailer) + ![String.StartsWith(Container.FolderPath,plugin://) + String.Contains(Container.FolderPath,trailer)]" />
+					</include>
+					<include content="InfoRoundButton">
+						<param name="id" value="7" />
+						<param name="icon" value="icons/infodialogs/rating.png" />
+						<param name="label" value="$LOCALIZE[38023]" />
+						<param name="visible" value="Control.IsEnabled(7)" />
+					</include>
+					<include content="InfoRoundButton">
+						<param name="id" value="14" />
+						<param name="icon" value="icons/infodialogs/versions.png" />
+						<param name="label" value="$LOCALIZE[40000]" />
+						<param name="visible" value="String.IsEqual(ListItem.DBType,movie)" />
+					</include>
+					<include content="InfoRoundButton">
+						<param name="id" value="15" />
+						<param name="icon" value="icons/infodialogs/extras.png" />
+						<param name="label" value="$LOCALIZE[40211]" />
+						<param name="visible" value="String.IsEqual(ListItem.DBType,movie)" />
+					</include>
+					<include content="InfoRoundButton">
+						<param name="id" value="13" />
+						<param name="icon" value="icons/infodialogs/director.png" />
+						<param name="label" value="$LOCALIZE[31123]" />
+						<param name="visible" value="!String.IsEmpty(ListItem.Director)" />
+					</include>
+					<include content="InfoRoundButton">
+						<param name="id" value="10" />
+						<param name="icon" value="icons/infodialogs/choose_image.png" />
+						<param name="label" value="$LOCALIZE[13511]" />
+						<param name="visible" value="Control.IsEnabled(10)" />
+					</include>
+					<include content="InfoRoundButton">
+						<param name="id" value="6" />
+						<param name="icon" value="icons/infodialogs/update.png" />
+						<param name="label" value="$LOCALIZE[184]" />
+						<param name="visible" value="Control.IsEnabled(6)" />
+					</include>
+				</control>
+				<control type="label">
+					<top>800</top>
+					<width>1200</width>
+					<height>34</height>
+					<font>o_caption1</font>
+					<textcolor>text_secondary</textcolor>
+					<label>$VAR[InfoButtonHint]</label>
+					<visible>ControlGroup(5000).HasFocus + !Control.HasFocus(8) + !Control.HasFocus(5008)</visible>
+					<animation effect="fade" time="150">VisibleChange</animation>
+				</control>
+			</control>
+
+			<!-- rows -->
+			<control type="grouplist" id="5200">
+				<top>860</top>
+				<width>1920</width>
+				<height>4000</height>
+				<orientation>vertical</orientation>
+				<usecontrolcoords>true</usecontrolcoords>
+				<onup>5000</onup>
+				<!-- seasons: the episodes below follow the selected one -->
+				<control type="list" id="5211">
+					<onfocus condition="String.IsEmpty(Window(home).Property(OrchardInfoSetup))">SetProperty(OrchardInfoDown,1,home)</onfocus>
+					<left>0</left>
+					<width>1920</width>
+					<height>72</height>
+					<orientation>horizontal</orientation>
+					<visible>String.IsEqual(ListItem.DBType,tvshow) + [Integer.IsGreater(Container(5211).NumItems,0) | Container(5211).IsUpdating]</visible>
+					<onup>5000</onup>
+					<ondown condition="String.IsEqual(Container(5212).ListItem.Season,Container(5224).ListItem.Season)">SetFocus(5212)</ondown>
+					<ondown condition="!String.IsEqual(Container(5212).ListItem.Season,Container(5224).ListItem.Season)">SetFocus(5212,0,absolute)</ondown>
+					<preloaditems>2</preloaditems>
+					<scrolltime tween="cubic" easing="out">320</scrolltime>
+					<onclick>SetProperty(OrchardFolderTitle,$ESCINFO[ListItem.TVShowTitle],home)</onclick>
+					<onclick>SetProperty(OrchardSeasonPath,$INFO[ListItem.FolderPath],home)</onclick>
+					<onclick>SetProperty(OrchardSeasonTitle,$ESCINFO[ListItem.Label],home)</onclick>
+					<onclick>Dialog.Close(movieinformation)</onclick>
+					<onclick>SetProperty(OrchardFirst1121,1,home)</onclick>
+					<onclick>ActivateWindow(1121)</onclick>
+					<itemlayout width="232" height="72">
+						<control type="label">
+							<left>44</left>
+							<width>222</width>
+							<height>72</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>o_headline</font>
+							<textcolor>80FFFFFF</textcolor>
+							<label>$VAR[InfoSeasonTab]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout width="232" height="72">
+						<control type="image">
+							<left>44</left>
+							<top>2</top>
+							<width>222</width>
+							<height>68</height>
+							<texture border="34" colordiffuse="white">orchard/rr32.png</texture>
+							<visible>Control.HasFocus(5211)</visible>
+						</control>
+						<control type="group">
+							<visible>Control.HasFocus(5211)</visible>
+							<control type="label">
+								<left>44</left>
+								<width>222</width>
+								<height>72</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<font>o_headline</font>
+								<textcolor>focus_text</textcolor>
+								<label>$VAR[InfoSeasonTab]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(5211)</visible>
+							<control type="label">
+								<left>44</left>
+								<width>222</width>
+								<height>72</height>
+								<align>center</align>
+								<aligny>center</aligny>
+								<font>o_headline</font>
+								<textcolor>white</textcolor>
+								<label>$VAR[InfoSeasonTab]</label>
+							</control>
+						</control>
+					</focusedlayout>
+					<content>videodb://tvshows/titles/$INFO[ListItem.DBID]/</content>
+				</control>
+				<control type="label" id="5202">
+					<left>80</left>
+					<width>1400</width>
+					<height>72</height>
+					<aligny>center</aligny>
+					<font>o_headline</font>
+					<label>$VAR[InfoEpisodesHeader]</label>
+					<visible>Control.IsVisible(5212) + !String.IsEqual(ListItem.DBType,tvshow)</visible>
+				</control>
+				<control type="list" id="5212">
+					<onfocus condition="String.IsEmpty(Window(home).Property(OrchardInfoSetup))">SetProperty(OrchardInfoDown,1,home)</onfocus>
+					<left>0</left>
+					<width>1920</width>
+					<height>598</height>
+					<orientation>horizontal</orientation>
+					<visible>[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible> <!-- not tied to its content: a hidden list never fills -->
+					<onup condition="String.IsEqual(ListItem.DBType,tvshow)">5211</onup>
+					<onup condition="!String.IsEqual(ListItem.DBType,tvshow)">5000</onup>
+					<preloaditems>2</preloaditems>
+					<scrolltime tween="cubic" easing="out">320</scrolltime>
+					<onclick>SetProperty(OrchardPlay,$ESCINFO[Container(5212).ListItem.FileNameAndPath],home)</onclick>
+					<onclick condition="Skin.HasSetting(orchard_autonext) + Container(5212).ListItem.IsResumable">SetProperty(OrchardResume,card,home)</onclick>
+					<onclick condition="Skin.HasSetting(orchard_autonext) + !Container(5212).ListItem.IsResumable">SetProperty(OrchardPlay,$VAR[InfoEpisodesPath],home)</onclick>
+					<onclick condition="Skin.HasSetting(orchard_autonext) + !Container(5212).ListItem.IsResumable">SetProperty(OrchardPlayOffset,$INFO[Container(5212).CurrentItem],home)</onclick>
+					<onclick condition="![Skin.HasSetting(orchard_autonext) + Container(5212).ListItem.IsResumable]">Dialog.Close(all,true)</onclick>
+					<onclick condition="!Skin.HasSetting(orchard_autonext)">PlayMedia($ESCINFO[Window(home).Property(OrchardPlay)],resume)</onclick>
+					<onclick condition="Skin.HasSetting(orchard_autonext) + !Container(5212).ListItem.IsResumable">PlayMedia($ESCINFO[Window(home).Property(OrchardPlay)],isdir,playoffset=$INFO[Window(home).Property(OrchardPlayOffset)],noresume)</onclick>
+					<include>InfoEpisodeCards</include>
+					<content sortby="episode" sortorder="ascending">$VAR[InfoEpisodesPath]</content>
+				</control>
+				<control type="label" id="5203">
+					<left>80</left>
+					<width>1400</width>
+					<height>30</height>
+					<aligny>top</aligny>
+					<font>o_headline</font>
+					<label>$INFO[ListItem.Set]</label>
+					<visible>Control.IsVisible(5213)</visible>
+				</control>
+				<control type="list" id="5213">
+					<onfocus>SetProperty(OrchardInfoDown,1,home)</onfocus>
+					<left>40</left>
+					<width>1880</width>
+					<height>470</height>
+					<orientation>horizontal</orientation>
+					<visible>String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.SetID) + [Integer.IsGreater(Container(5213).NumItems,0) | Container(5213).IsUpdating]</visible>
+					<onup>5000</onup>
+					<scrolltime tween="cubic" easing="out">320</scrolltime>
+					<onclick>SetProperty(OrchardFolderTitle,$ESCINFO[ListItem.Set],home)</onclick>
+					<onclick>SetProperty(OrchardFolderPath,videodb://movies/sets/$INFO[ListItem.SetID]/,home)</onclick>
+					<onclick>Dialog.Close(movieinformation)</onclick>
+					<onclick>SetProperty(OrchardFirst1120,1,home)</onclick>
+					<onclick>ActivateWindow(1120)</onclick>
+					<include content="HomeRow_poster">
+						<param name="id" value="5213" />
+					</include>
+					<content sortby="year" sortorder="ascending">videodb://movies/sets/$INFO[ListItem.SetID]/</content>
+				</control>
+				<control type="label" id="5204">
+					<left>80</left>
+					<width>1400</width>
+					<height>30</height>
+					<aligny>top</aligny>
+					<font>o_headline</font>
+					<label>$LOCALIZE[31821]</label>
+					<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+				</control>
+				<control type="list" id="50">
+					<onfocus>SetProperty(OrchardInfoDown,2,home)</onfocus>
+					<left>40</left>
+					<width>1880</width>
+					<height>330</height>
+					<orientation>horizontal</orientation>
+					<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<itemlayout width="220" height="330">
+						<include>InfoCastItem</include>
+						<include>InfoCastLabels</include>
+					</itemlayout>
+					<focusedlayout width="220" height="330">
+						<control type="group">
+							<animation type="Focus" reversible="false"><effect type="zoom" start="100" end="112" time="220" tween="cubic" easing="out" center="110,100" /></animation>
+							<animation type="UnFocus" reversible="false"><effect type="zoom" start="112" end="100" time="180" center="110,100" /></animation>
+							<control type="image">
+								<left>-20</left>
+								<top>-12</top>
+								<width>260</width>
+								<height>260</height>
+								<texture border="70">orchard/shadows/round.png</texture>
+								<visible>Control.HasFocus(50)</visible>
+							</control>
+							<include>InfoCastItem</include>
+						</control>
+						<include content="InfoCastLabels">
+							<param name="color" value="white" />
+						</include>
+					</focusedlayout>
+				</control>
+			</control>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>135</height>
+			<texture>orchard/gradients/top_solid.png</texture>
+			<visible>!String.IsEmpty(Window(home).Property(OrchardInfoDown))</visible>
+			<animation effect="fade" time="300">VisibleChange</animation>
+		</control>
+		<control type="group">
+			<visible>String.IsEqual(Window(home).Property(OrchardInfoDown),1)</visible>
+			<animation effect="fade" time="300">VisibleChange</animation>
+			<control type="image">
+				<left>610</left>
+				<top>36</top>
+				<width>700</width>
+				<height>130</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[OrchardClearlogo]</texture>
+			</control>
+			<control type="label">
+				<left>360</left>
+				<top>56</top>
+				<width>1200</width>
+				<height>90</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>o_title2</font>
+				<label>$VAR[OrchardTitle]</label>
+				<visible>String.IsEmpty(Control.GetLabel(5101))</visible>
+			</control>
+		</control>
+		<control type="button" id="5290">
+			<description>mouse: the top edge leads back to the buttons</description>
+			<width>1920</width>
+			<height>130</height>
+			<texturefocus />
+			<texturenofocus />
+			<label></label>
+			<onfocus>SetFocus(5000)</onfocus>
+			<visible>!String.IsEmpty(Window(home).Property(OrchardInfoDown))</visible>
+		</control>
+		<include>OrchardClock</include>
+	</controls>
+</window>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard video controls: round buttons above the player bar, like tvOS. The bar itself is DialogSeekBar.xml. -->
+<window>
+	<onload condition="!Player.PauseEnabled">SetFocus(603)</onload>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<depth>DepthOSD+</depth>
+	<controls>
+		<control type="button">
+			<include>FullScreenDimensions</include>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group" id="200">
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(1101)]</visible>
+			<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+			<animation effect="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<!-- name of the focused button -->
+			<control type="label">
+				<left>80</left>
+				<top>790</top>
+				<width>1760</width>
+				<height>34</height>
+				<align>right</align>
+				<font>o_caption</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[OSDButtonHint]</label>
+				<visible>ControlGroup(201).HasFocus</visible>
+			</control>
+			<control type="grouplist" id="201">
+				<left>80</left>
+				<top>832</top>
+				<width>1760</width>
+				<height>100</height>
+				<align>right</align>
+				<orientation>horizontal</orientation>
+				<itemgap>18</itemgap>
+				<ondown>87</ondown>
+				<onup>noop</onup>
+				<include content="OSDRoundButton">
+					<param name="id" value="804" />
+					<param name="icon" value="osd/fullscreen/buttons/home.png" />
+					<param name="onclick" value="PlayerControl(ShowVideoMenu)" />
+					<param name="visible" value="VideoPlayer.HasMenu" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70040" />
+					<param name="icon" value="osd/fullscreen/buttons/channels.png" />
+					<param name="onclick" value="Dialog.Close(VideoOSD)" />
+					<param name="onclick2" value="ActivateWindow(PVROSDChannels)" />
+					<param name="visible" value="VideoPlayer.Content(livetv)" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70041" />
+					<param name="icon" value="osd/fullscreen/buttons/guide.png" />
+					<param name="onclick" value="Dialog.Close(VideoOSD)" />
+					<param name="onclick2" value="ActivateWindow(pvrchannelguide)" />
+					<param name="visible" value="VideoPlayer.Content(livetv) + VideoPlayer.HasEPG" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="608" />
+					<param name="icon" value="osd/fullscreen/buttons/record.png" />
+					<param name="onclick" value="PVR.ToggleRecordPlayingChannel" />
+					<param name="visible" value="VideoPlayer.Content(livetv) + PVR.CanRecordPlayingChannel" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="600" />
+					<param name="icon" value="osd/fullscreen/buttons/previous.png" />
+					<param name="onclick" value="PlayerControl(Previous)" />
+					<param name="visible" value="Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]" />
+				</include>
+				<control type="radiobutton" id="602">
+					<include content="OSDRoundButtonLook" />
+					<textureradioonfocus colordiffuse="focus_text">osd/fullscreen/buttons/play.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="white">osd/fullscreen/buttons/play.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="focus_text">osd/fullscreen/buttons/pause.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="white">osd/fullscreen/buttons/pause.png</textureradiooffnofocus>
+					<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+					<onclick>PlayerControl(Play)</onclick>
+					<visible>Player.PauseEnabled</visible>
+				</control>
+				<include content="OSDRoundButton">
+					<param name="id" value="607" />
+					<param name="icon" value="osd/fullscreen/buttons/next.png" />
+					<param name="onclick" value="PlayerControl(Next)" />
+					<param name="visible" value="Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | PVR.IsTimeShift" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70046" />
+					<param name="icon" value="osd/fullscreen/buttons/settings-subtitle.png" />
+					<param name="onclick" value="ActivateWindow(osdsubtitlesettings)" />
+					<param name="visible" value="!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70048" />
+					<param name="icon" value="osd/fullscreen/buttons/settings.png" />
+					<param name="onclick" value="SetProperty(settingslist_content,osd,home)" />
+					<param name="onclick2" value="SetProperty(settingslist_header,$LOCALIZE[5],home)" />
+					<param name="onclick3" value="ActivateWindow(1101)" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70044" />
+					<param name="icon" value="osd/fullscreen/buttons/bookmarks.png" />
+					<param name="onclick" value="ActivateWindow(videobookmarks)" />
+					<param name="visible" value="!VideoPlayer.Content(livetv)" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70042" />
+					<param name="icon" value="osd/fullscreen/buttons/playlist.png" />
+					<param name="onclick" value="Dialog.Close(all, true)" />
+					<param name="onclick2" value="ActivateWindow(videoplaylist)" />
+					<param name="visible" value="Integer.IsGreater(Playlist.Length(video),1)" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70045" />
+					<param name="icon" value="osd/fullscreen/buttons/teletext.png" />
+					<param name="onclick" value="Dialog.Close(VideoOSD)" />
+					<param name="onclick2" value="ActivateWindow(Teletext)" />
+					<param name="visible" value="VideoPlayer.HasTeletext" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70047" />
+					<param name="icon" value="osd/fullscreen/buttons/stereoscopic.png" />
+					<param name="onclick" value="SetProperty(settingslist_content,3d,home)" />
+					<param name="onclick2" value="SetProperty(settingslist_header,$LOCALIZE[36501],home)" />
+					<param name="onclick3" value="ActivateWindow(1101)" />
+					<param name="visible" value="VideoPlayer.IsStereoscopic" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="70043" />
+					<param name="icon" value="osd/fullscreen/buttons/information.png" />
+					<param name="onclick" value="Info" />
+				</include>
+				<include content="OSDRoundButton">
+					<param name="id" value="603" />
+					<param name="icon" value="osd/fullscreen/buttons/stop.png" />
+					<param name="onclick" value="PlayerControl(Stop)" />
+				</include>
+			</control>
+		</control>
+
+		<!-- scrubbing: move down to the bar, then left/right -->
+		<control type="group" id="6000">
+			<left>80</left>
+			<top>948</top>
+			<visible>Player.SeekEnabled</visible>
+			<control type="image">
+				<left>-14</left>
+				<top>-12</top>
+				<width>1788</width>
+				<height>48</height>
+				<texture border="18" colordiffuse="1FFFFFFF">orchard/rr16.png</texture>
+				<visible>Control.HasFocus(87)</visible>
+				<animation effect="fade" time="150">VisibleChange</animation>
+			</control>
+			<control type="button" id="87">
+				<include>HiddenObject</include>
+				<onup>201</onup>
+				<ondown>noop</ondown>
+				<onleft>StepBack</onleft>
+				<onright condition="!Player.Paused">StepForward</onright>
+				<onright condition="Player.Paused">PlayerControl(FrameAdvance(1))</onright>
+			</control>
+		</control>
+	</controls>
+</window>

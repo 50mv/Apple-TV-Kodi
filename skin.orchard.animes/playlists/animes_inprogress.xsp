@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<smartplaylist type="tvshows">
+    <name>animes inprogress</name>
+    <match>all</match>
+    <rule field="path" operator="contains">
+        <value>/Anime</value>
+        <value>/Animé</value>
+        <value>\Anime</value>
+        <value>\Animé</value>
+    </rule>
+    <rule field="inprogress" operator="true" />
+    <order direction="descending">lastplayed</order>
+</smartplaylist>

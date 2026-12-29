@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard palette (tvOS dark appearance). Names from Estuary are kept so its screens follow along. -->
+<colors>
+	<color name="primary_background">FF0B0C10</color>
+	<color name="secondary_background">00000000</color>
+	<color name="dialog_tint">F22A2A2E</color>
+	<color name="background">FF000000</color>
+	<color name="bg_image">FF909090</color>
+	<color name="bg_overlay">30FFFFFF</color>
+	<color name="black">FF000000</color>
+	<color name="white">FFFFFFFF</color>
+	<color name="grey">FF98989D</color>
+	<color name="blue">FF0A84FF</color>
+	<color name="red">FFFF453A</color>
+	<color name="button_focus">FFFFFFFF</color>
+	<color name="button_alt_focus">80FFFFFF</color>
+	<color name="text_shadow">40000000</color>
+	<color name="border_alpha">33FFFFFF</color>
+	<color name="disabled">4DFFFFFF</color>
+	<color name="selected">FF0A84FF</color>
+	<color name="invalid">FFFF453A</color>
+	<!-- Orchard -->
+	<color name="focus_text">FF1C1C1E</color>
+	<color name="focus_subtext">FF636366</color>
+	<color name="text_secondary">A6FFFFFF</color>
+	<color name="text_tertiary">66FFFFFF</color>
+	<color name="fill_button">2EFFFFFF</color>
+	<color name="fill_button_dim">1AFFFFFF</color>
+	<color name="fill_panel">EB1E1E21</color>
+	<color name="fill_card">FF2C2C2E</color>
+	<color name="fill_row">12FFFFFF</color>
+	<color name="accent">FF0A84FF</color>
+	<color name="green">FF30D158</color>
+	<color name="dim">B3000000</color>
+	<color name="dim_strong">E6000000</color>
+	<color name="separator">1FFFFFFF</color>
+	<color name="shadow">FF000000</color>
+	<color name="list_focus">3DFFFFFF</color>
+</colors>

@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard views for library, add-on and file browsing.
+     52 Posters, 53 Landscape, 54 Squares, 51 Shelf, 50 List, 55 Wide list.
+     All use viewtype "list" so the order in a window's <views> picks the default for each kind of content. -->
+<includes>
+	<include name="OrchardViewAnim">
+		<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+		<animation effect="fade" start="0" end="100" time="350">WindowOpen</animation>
+		<animation effect="slide" start="0,40" end="0,0" time="400" tween="cubic" easing="out">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+		<animation effect="fade" start="100" end="40" time="250" condition="$EXP[sidebar_visible]">Conditional</animation>
+	</include>
+
+	<!-- Title and position at the top of browsing screens -->
+	<variable name="OrchardHeaderTitle">
+		<value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
+		<value condition="String.IsEqual(Container.FolderPath,videodb://movies/titles/)">$LOCALIZE[342]</value>
+		<value condition="String.IsEqual(Container.FolderPath,videodb://tvshows/titles/)">$LOCALIZE[20343]</value>
+		<value condition="String.IsEqual(Container.FolderPath,videodb://musicvideos/titles/)">$LOCALIZE[20389]</value>
+		<value condition="Container.Content(seasons) + !String.IsEmpty(Container.ShowTitle)">$INFO[Container.ShowTitle]</value>
+		<value condition="Container.Content(episodes) + !String.IsEmpty(Container.ShowTitle)">$INFO[Container.ShowTitle]</value>
+		<value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(videos)">$LOCALIZE[3]</value>
+		<value condition="Window.IsActive(music)">$LOCALIZE[2]</value>
+		<value condition="Window.IsActive(pictures)">$LOCALIZE[1]</value>
+		<value condition="Window.IsActive(programs)">$LOCALIZE[1043]</value>
+		<value condition="Window.IsActive(addonbrowser)">$LOCALIZE[24001]</value>
+		<value condition="Window.IsActive(favouritesbrowser)">$LOCALIZE[10134]</value>
+		<value condition="Window.IsActive(games)">$LOCALIZE[15016]</value>
+	</variable>
+	<variable name="OrchardHeaderSub">
+		<value condition="Container.Content(episodes) + !String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]$INFO[Container.NumItems,  ·  , $LOCALIZE[31820]]</value>
+		<value>$INFO[Container.CurrentItem,, / ]$INFO[Container.NumItems]$INFO[Container.SortMethod,  ·  $LOCALIZE[31022]: ,]$VAR[OrchardFilteredLabel]</value>
+	</variable>
+	<variable name="OrchardFilteredLabel">
+		<value condition="Container.Filtered">  ·  $LOCALIZE[31052]</value>
+	</variable>
+
+	<include name="OrchardMediaHeader">
+		<control type="group">
+			<left>80</left>
+			<top>48</top>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<control type="label">
+				<width>1300</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>o_title3</font>
+				<shadowcolor>text_shadow</shadowcolor>
+				<label>$VAR[OrchardHeaderTitle]</label>
+			</control>
+			<control type="label">
+				<top>64</top>
+				<width>1300</width>
+				<height>34</height>
+				<font>o_caption1</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[OrchardHeaderSub]</label>
+				<visible>!Control.IsVisible(51)</visible>
+			</control>
+		</control>
+		<!-- hint that the menu is to the left -->
+		<control type="group">
+			<left>40</left>
+			<top>540</top>
+			<visible>!$EXP[sidebar_visible] + !System.HasActiveModalDialog</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<width>12</width>
+				<height>64</height>
+				<texture border="6" colordiffuse="4DFFFFFF">orchard/rr6.png</texture>
+			</control>
+		</control>
+	</include>
+
+	<!-- Background for browsing screens: fanart of the focused item, dimmed -->
+	<include name="OrchardMediaBackground">
+		<include content="OrchardBackground">
+			<param name="fanart" value="$VAR[OrchardFanart]" />
+			<param name="fanart_visible" value="!Skin.HasSetting(orchard_no_fanart)" />
+		</include>
+		<control type="group">
+			<depth>DepthBackground</depth>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<texture colordiffuse="B3000000">orchard/white.png</texture>
+				<visible>!Control.IsVisible(51)</visible>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(51)</visible>
+				<control type="image">
+					<width>1400</width>
+					<height>1080</height>
+					<texture>orchard/gradients/left.png</texture>
+				</control>
+				<control type="image">
+					<top>380</top>
+					<width>1920</width>
+					<height>700</height>
+					<texture>orchard/gradients/bottom.png</texture>
+				</control>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>260</height>
+				<texture>orchard/gradients/top.png</texture>
+			</control>
+		</control>
+	</include>
+
+	<!-- ===== 52: Posters ===== -->
+	<include name="OrchardView52">
+		<control type="group">
+			<visible>Control.IsVisible(52)</visible>
+			<include>OrchardViewAnim</include>
+			<control type="panel" id="52">
+				<left>40</left>
+				<top>110</top>
+				<width>1840</width>
+				<height>970</height>
+				<onleft>9000</onleft>
+				<onup>52</onup>
+				<ondown>52</ondown>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<preloaditems>2</preloaditems>
+				<viewtype label="$LOCALIZE[31830]">list</viewtype>
+				<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons) | Container.Content(games)</visible>
+				<include content="HomeRow_poster">
+					<param name="id" value="52" />
+				</include>
+			</control>
+		</control>
+	</include>
+
+	<include name="OrchardView53Labels">
+		<param name="color">text_secondary</param>
+		<definition>
+			<control type="label">
+				<left>17</left>
+				<top>278</top>
+				<width>400</width>
+				<height>34</height>
+				<font>o_caption</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$VAR[OrchardCardLabel]</label>
+			</control>
+			<control type="label">
+				<left>17</left>
+				<top>310</top>
+				<width>400</width>
+				<height>30</height>
+				<font>o_tiny</font>
+				<textcolor>text_tertiary</textcolor>
+				<label>$VAR[OrchardCardSubLabel]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="OrchardView53">
+		<control type="group">
+			<visible>Control.IsVisible(53)</visible>
+			<include>OrchardViewAnim</include>
+			<control type="panel" id="53">
+				<left>40</left>
+				<top>110</top>
+				<width>1840</width>
+				<height>970</height>
+				<onleft>9000</onleft>
+				<onup>53</onup>
+				<ondown>53</ondown>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<preloaditems>2</preloaditems>
+				<viewtype label="$LOCALIZE[31831]">list</viewtype>
+				<visible>Container.Content(episodes) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(musicvideos) | Container.Content(videos) | Container.Content(sets) | Container.Content(seasons) | Container.Content(images)</visible>
+				<include content="HomeRow_landscape">
+					<param name="id" value="53" />
+				</include>
+			</control>
+		</control>
+	</include>
+
+	<include name="OrchardView54Labels">
+		<param name="color">text_secondary</param>
+		<definition>
+			<control type="label">
+				<left>20</left>
+				<top>304</top>
+				<width>250</width>
+				<height>34</height>
+				<font>o_caption</font>
+				<align>center</align>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$VAR[OrchardCardLabel]</label>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>336</top>
+				<width>250</width>
+				<height>30</height>
+				<font>o_tiny</font>
+				<align>center</align>
+				<textcolor>text_tertiary</textcolor>
+				<label>$VAR[OrchardCardSubLabel]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="OrchardView54">
+		<control type="group">
+			<visible>Control.IsVisible(54)</visible>
+			<include>OrchardViewAnim</include>
+			<control type="panel" id="54">
+				<left>40</left>
+				<top>110</top>
+				<width>1840</width>
+				<height>970</height>
+				<onleft>9000</onleft>
+				<onup>54</onup>
+				<ondown>54</ondown>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<preloaditems>2</preloaditems>
+				<viewtype label="$LOCALIZE[31832]">list</viewtype>
+				<visible>Container.Content(albums) | Container.Content(artists) | Container.Content(addons) | Container.Content(images) | Container.Content(favourites) | Container.Content(games)</visible>
+				<include content="HomeRow_square">
+					<param name="id" value="54" />
+				</include>
+			</control>
+		</control>
+	</include>
+
+	<include name="OrchardView51">
+		<control type="group">
+			<visible>Control.IsVisible(51)</visible>
+			<include>OrchardViewAnim</include>
+			<control type="group">
+				<left>80</left>
+				<control type="image">
+					<top>170</top>
+					<width>700</width>
+					<height>200</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>200</fadetime>
+					<texture background="true">$VAR[OrchardClearlogo]</texture>
+				</control>
+				<control type="label" id="5111">
+					<include>HiddenObject</include>
+					<label>$VAR[OrchardClearlogo]</label>
+				</control>
+				<control type="label">
+					<top>240</top>
+					<width>1300</width>
+					<height>130</height>
+					<aligny>bottom</aligny>
+					<font>o_display</font>
+					<shadowcolor>text_shadow</shadowcolor>
+					<label>$VAR[OrchardTitle]</label>
+					<visible>String.IsEmpty(Control.GetLabel(5111))</visible>
+				</control>
+				<control type="label">
+					<top>386</top>
+					<width>1300</width>
+					<height>34</height>
+					<font>o_meta</font>
+					<textcolor>text_secondary</textcolor>
+					<label>$VAR[OrchardMetaLine]</label>
+				</control>
+				<control type="textbox">
+					<top>428</top>
+					<width>1000</width>
+					<height>120</height>
+					<font>o_hero_plot</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$VAR[OrchardPlot]</label>
+				</control>
+			</control>
+			<control type="list" id="51">
+				<left>40</left>
+				<top>600</top>
+				<width>1880</width>
+				<height>480</height>
+				<onleft>9000</onleft>
+				<onup>51</onup>
+				<ondown>51</ondown>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">340</scrolltime>
+				<preloaditems>2</preloaditems>
+				<viewtype label="$LOCALIZE[31833]">list</viewtype>
+				<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons)</visible>
+				<include content="HomeRow_poster">
+					<param name="id" value="51" />
+				</include>
+			</control>
+		</control>
+	</include>
+
+	<!-- ===== 50: List (tvOS Settings style: big artwork left, rows right) ===== -->
+	<include name="OrchardListRow">
+		<param name="w">1000</param>
+		<param name="id">50</param>
+		<param name="focused">false</param>
+		<param name="textcolor">white</param>
+		<param name="subcolor">text_secondary</param>
+		<definition>
+			<control type="label">
+				<left>30</left>
+				<width>700</width>
+				<height>76</height>
+				<aligny>center</aligny>
+				<font>o_row</font>
+				<textcolor>$PARAM[textcolor]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<scroll>$PARAM[focused]</scroll>
+			</control>
+			<control type="label">
+				<left>670</left>
+				<width>300</width>
+				<height>76</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>o_meta</font>
+				<textcolor>$PARAM[subcolor]</textcolor>
+				<label>$INFO[ListItem.Label2]</label>
+				<visible>!Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsFolder</visible>
+			</control>
+			<control type="image">
+				<left>936</left>
+				<top>24</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="$PARAM[subcolor]">orchard/check.png</texture>
+				<visible>Integer.IsGreater(ListItem.Playcount,0) + !ListItem.IsFolder</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="OrchardView50">
+		<control type="group">
+			<visible>Control.IsVisible(50)</visible>
+			<include>OrchardViewAnim</include>
+			<!-- artwork for the focused row -->
+			<control type="group">
+				<left>80</left>
+				<top>170</top>
+				<width>640</width>
+				<control type="group">
+					<visible>!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))</visible>
+					<control type="image">
+						<left>80</left>
+						<width>360</width>
+						<height>540</height>
+						<texture border="22" colordiffuse="fill_card">orchard/rr20.png</texture>
+					</control>
+					<control type="image">
+						<left>80</left>
+						<width>360</width>
+						<height>540</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<fadetime>200</fadetime>
+						<texture diffuse="orchard/masks/list_poster.png" background="true">$VAR[OrchardPosterArt]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + !String.IsEmpty(ListItem.Art(thumb)) + !String.StartsWith(ListItem.Icon,Default)</visible>
+					<control type="image">
+						<top>100</top>
+						<width>640</width>
+						<height>360</height>
+						<aspectratio scalediffuse="false">keep</aspectratio>
+						<fadetime>200</fadetime>
+						<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+				</control>
+				<control type="image">
+					<left>160</left>
+					<top>110</top>
+					<width>320</width>
+					<height>320</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="CCFFFFFF">$INFO[ListItem.Icon]</texture>
+					<visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + [String.IsEmpty(ListItem.Art(thumb)) | String.StartsWith(ListItem.Icon,Default)]</visible>
+				</control>
+				<control type="grouplist">
+					<top>575</top>
+					<width>640</width>
+					<height>330</height>
+					<itemgap>8</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="label">
+						<width>640</width>
+						<height>44</height>
+						<align>center</align>
+						<font>o_title_s</font>
+						<label>$VAR[OrchardTitle]</label>
+						<visible>!ListItem.IsParentFolder</visible>
+					</control>
+					<control type="label">
+						<width>640</width>
+						<height>32</height>
+						<align>center</align>
+						<font>o_meta</font>
+						<textcolor>text_secondary</textcolor>
+						<label>$VAR[OrchardMetaLine]</label>
+					</control>
+					<control type="textbox">
+						<top>10</top>
+						<width>640</width>
+						<height>200</height>
+						<align>center</align>
+						<font>o_small</font>
+						<textcolor>text_secondary</textcolor>
+						<label>$VAR[OrchardPlot]</label>
+					</control>
+				</control>
+			</control>
+			<control type="list" id="50">
+				<left>820</left>
+				<top>150</top>
+				<width>1020</width>
+				<height>900</height>
+				<onleft>9000</onleft>
+				<onup>50</onup>
+				<ondown>50</ondown>
+				<scrolltime tween="cubic" easing="out">260</scrolltime>
+				<viewtype label="$LOCALIZE[535]">list</viewtype>
+				<itemlayout width="1000" height="84">
+					<include>OrchardListRow</include>
+				</itemlayout>
+				<focusedlayout width="1000" height="84">
+					<control type="group">
+						<animation type="Focus" reversible="false"><effect type="zoom" start="100" end="102" time="200" tween="cubic" easing="out" center="500,38" /></animation>
+						<animation type="UnFocus" reversible="false"><effect type="zoom" start="102" end="100" time="160" center="500,38" /></animation>
+						<include content="OrchardRowFocus">
+							<param name="w" value="1000" />
+							<param name="id" value="50" />
+						</include>
+						<control type="group">
+							<visible>Control.HasFocus(50)</visible>
+							<include content="OrchardListRow">
+								<param name="focused" value="true" />
+								<param name="textcolor" value="focus_text" />
+								<param name="subcolor" value="focus_subtext" />
+							</include>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(50)</visible>
+							<include>OrchardListRow</include>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+		</control>
+	</include>
+
+	<!-- ===== 55: Wide list (playlists, songs) ===== -->
+	<include name="OrchardWideRow">
+		<param name="textcolor">white</param>
+		<param name="subcolor">text_secondary</param>
+		<param name="focused">false</param>
+		<definition>
+			<control type="image">
+				<left>14</left>
+				<top>10</top>
+				<width>56</width>
+				<height>56</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="orchard/masks/thumb_s.png">$INFO[ListItem.Icon]</texture>
+			</control>
+			<control type="label">
+				<left>94</left>
+				<width>1100</width>
+				<height>76</height>
+				<aligny>center</aligny>
+				<font>o_row</font>
+				<textcolor>$PARAM[textcolor]</textcolor>
+				<scroll>$PARAM[focused]</scroll>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>1270</left>
+				<width>400</width>
+				<height>76</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>o_meta</font>
+				<textcolor>$PARAM[subcolor]</textcolor>
+				<label>$INFO[ListItem.Label2]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="OrchardView55">
+		<param name="visible">true</param>
+		<definition>
+			<control type="group">
+				<visible>Control.IsVisible(55)</visible>
+				<include>OrchardViewAnim</include>
+				<control type="list" id="55">
+					<left>80</left>
+					<top>150</top>
+					<width>1760</width>
+					<height>900</height>
+					<onleft>9000</onleft>
+					<onup>55</onup>
+					<ondown>55</ondown>
+					<scrolltime tween="cubic" easing="out">260</scrolltime>
+					<viewtype label="$LOCALIZE[31834]">list</viewtype>
+					<visible>$PARAM[visible]</visible>
+					<itemlayout width="1700" height="84">
+						<include>OrchardWideRow</include>
+					</itemlayout>
+					<focusedlayout width="1700" height="84">
+						<include content="OrchardRowFocus">
+							<param name="w" value="1700" />
+							<param name="id" value="55" />
+						</include>
+						<control type="group">
+							<visible>Control.HasFocus(55)</visible>
+							<include content="OrchardWideRow">
+								<param name="focused" value="true" />
+								<param name="textcolor" value="focus_text" />
+								<param name="subcolor" value="focus_subtext" />
+							</include>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(55)</visible>
+							<include>OrchardWideRow</include>
+						</control>
+					</focusedlayout>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="OrchardViews">
+		<include>OrchardView52</include>
+		<include>OrchardView53</include>
+		<include>OrchardView54</include>
+		<include>OrchardView51</include>
+		<include>OrchardView50</include>
+		<include>OrchardView55</include>
+	</include>
+</includes>

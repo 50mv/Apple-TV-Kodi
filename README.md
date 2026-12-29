@@ -1,44 +1,53 @@
-# Apple-TV-Kodi
+# Orchard Animés
 
-A Kodi add-on repository, published with GitHub Pages, for the Orchard skin (an Apple TV style skin for Kodi 21) and other add-ons. Once the repository is installed, Kodi installs and updates everything in it by itself.
+**A Kodi 21 skin inspired by the Apple TV app, with an anime section kept apart from TV shows.**
 
-Site: https://aznmm.github.io/Apple-TV-Kodi/
+![Home](screenshots/home.png)
 
-## Install on a Kodi device (once per device)
+> [!WARNING]
+> **Provided "as is", without warranty of any kind and without support.**
+> This is a personal project, shared in case it is useful to someone. I do not answer help or feature requests, I promise no fixes or updates, and you use it at your own risk. You are free to copy and modify it under its licences.
 
-1. **Allow add-ons from outside the official repository**: Settings → System → Add-ons → **Unknown sources** → On → Yes.
-2. **Add this site as a source**: Settings → File manager → **Add source** → `<None>` → type `https://aznmm.github.io/Apple-TV-Kodi/` → OK. Name it `Orchard` → OK.
-3. **Install the repository**: Settings → Add-ons → **Install from zip file** → `Orchard` → `repository.appletv-1.0.1.zip`.
-4. **Install the skin**: Settings → Add-ons → **Install from repository** → **Apple TV Kodi Repository** → Look and feel → Skin → **Orchard** → Install. Say **Yes** to switch skins, then **Yes** to keep it.
+## What it adds to Orchard
 
-Kodi checks the repository for updates on its own. To check right away: Settings → Add-ons → My add-ons → right-click (long-press) Apple TV Kodi Repository → Check for updates.
+- **A separate anime section**: featured banner, resume row, genres and full list. Anime no longer show up under TV shows.
+- **Apple TV style show pages**: season tabs, with the episodes right below and ready to play, then the cast.
+- **A main button that plays the right episode**: the one in progress, else the first unwatched.
+- **Resume rows** with progress for movies, TV shows and anime on the home page.
+- **A sidebar** with the Kodi profile and the time.
+- **Episode chaining** within a season (optional, off by default).
 
-## Publishing a new or updated add-on
-
-1. Put the zip in `addons/<add-on id>/<add-on id>-<version>.zip`, for example `addons/skin.orchard/skin.orchard-0.3.0.zip`. Kodi looks for exactly that name, so the version must match the `version` in the add-on's `addon.xml`, and the zip must contain one folder named after the add-on id.
-2. Run:
-
-   ```bash
-   python3 tools/update_index.py
-   ```
-
-3. Commit and push everything it changed, including the new `.sha256` files.
-
-The script rebuilds the repository add-on from `repository.appletv/`, writes a `.sha256` checksum next to every zip (the repository tells Kodi to check them, and installs fail without them), copies each add-on's icon and fanart out of its zip for Kodi's repository browser, writes `addons/addons.xml` with the newest version of each add-on plus its `.md5`, and puts the repository zip and an `index.html` in the site root so Kodi's File manager can browse the site.
-
-Older versions can stay in `addons/<id>/`; Kodi offers the newest one.
-
-## What's where
-
-| Path | What |
+| Sidebar | Anime |
 |---|---|
-| `index.html`, `repository.appletv-*.zip` | What Kodi sees when it browses the site (generated) |
-| `repository.appletv/` | Source of the repository add-on: `addon.xml` and its icon. Bump its version when you change it |
-| `addons/addons.xml`, `addons/addons.xml.md5` | The repository index Kodi reads (generated) |
-| `addons/<id>/` | Each add-on's zips, their `.sha256` checksums, and artwork |
-| `tools/update_index.py` | Regenerates everything marked generated |
-| `.nojekyll` | Tells GitHub Pages to publish the files as they are |
+| ![Sidebar](screenshots/sidebar.png) | ![Anime](screenshots/anime.png) |
+| **Show page** | **Episodes** |
+| ![Show page](screenshots/show.png) | ![Episodes](screenshots/episodes.png) |
 
-## Before adding other add-ons
+*Titles and artwork in the screenshots are made up. They were taken with Kodi in French; the skin follows Kodi's language, except for the "Animés" section name and a few row titles, which are always in French.*
 
-Only host add-ons you made or are allowed to redistribute, and check each one's id, dependencies and Kodi version. For someone else's add-on, it's usually better to point Kodi at that author's own repository.
+## Install
+
+1. Download [`skin.orchard.animes-0.4.11.zip`](skin.orchard.animes-0.4.11.zip) ("Download raw file" button). Do not unzip it.
+2. In Kodi, go to **Settings → System → Add-ons** and turn on **Unknown sources**.
+3. Go to **Settings → Add-ons → Install from zip file** and pick the file.
+4. Accept the skin change.
+
+There are no automatic updates: to change version, install the new zip the same way.
+
+### Separating anime
+
+The skin recognises anime by **folder name**, which must start with `Anime` or `Animé` (for example `/Media/Anime/My show/`). Add that folder to Kodi as a normal TV show source.
+
+## Tested on
+
+Kodi 21.3 on Linux. Not tested on Windows, Android or Kodi 22.
+
+## Credits and licences
+
+- **[Orchard](https://github.com/aznmm/Apple-TV-Kodi)** by aznmm: the skin this one is based on. Its original README is in [README-Orchard.md](README-Orchard.md).
+- **Estuary** by phil65 and Ichabod Fletchman (Team Kodi): the skin Orchard is built on.
+- **Inter** typeface: SIL Open Font License 1.1.
+
+Code: GPL 2.0. Artwork: CC BY-SA 4.0. See [LICENSE.txt](skin.orchard.animes/LICENSE.txt). The modifications were made with the help of an AI assistant (Claude).
+
+Unofficial project, not affiliated with Apple or Team Kodi. Apple TV is a trademark of Apple Inc.

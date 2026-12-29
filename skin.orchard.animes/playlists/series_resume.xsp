@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<smartplaylist type="episodes">
+    <name>series resume</name>
+    <match>all</match>
+    <rule field="path" operator="doesnotcontain">
+        <value>/Anime</value>
+    </rule>
+    <rule field="path" operator="doesnotcontain">
+        <value>/Animé</value>
+    </rule>
+    <rule field="path" operator="doesnotcontain">
+        <value>\Anime</value>
+    </rule>
+    <rule field="path" operator="doesnotcontain">
+        <value>\Animé</value>
+    </rule>
+    <rule field="inprogress" operator="true" />
+    <limit>15</limit>
+    <order direction="descending">lastplayed</order>
+</smartplaylist>

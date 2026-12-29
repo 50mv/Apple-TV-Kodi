@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<smartplaylist type="episodes">
+    <name>animes episodes</name>
+    <match>all</match>
+    <rule field="path" operator="contains">
+        <value>/Anime</value>
+        <value>/Animé</value>
+        <value>\Anime</value>
+        <value>\Animé</value>
+    </rule>
+    <rule field="playcount" operator="lessthan">
+        <value>1</value>
+    </rule>
+    <limit>15</limit>
+    <order direction="descending">dateadded</order>
+</smartplaylist>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard Settings: big artwork for the focused area on the left, rows on the right (tvOS Settings). -->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="label">
+			<left>110</left>
+			<top>40</top>
+			<width>1000</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>o_header</font>
+			<label>$LOCALIZE[5]</label>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+		</control>
+		<include>OrchardClock</include>
+
+		<!-- artwork for the focused row -->
+		<control type="group">
+			<left>130</left>
+			<top>300</top>
+			<animation effect="fade" start="0" end="100" time="350">WindowOpen</animation>
+			<animation effect="slide" start="-40,0" end="0,0" time="400" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<control type="image">
+				<left>-60</left>
+				<top>-44</top>
+				<width>760</width>
+				<height>504</height>
+				<texture border="70">orchard/shadows/soft.png</texture>
+			</control>
+			<control type="image">
+				<width>640</width>
+				<height>384</height>
+				<fadetime>150</fadetime>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="orchard/masks/tile.png">$INFO[Container(9000).ListItem.Icon]</texture>
+			</control>
+			<control type="label">
+				<top>420</top>
+				<width>640</width>
+				<height>50</height>
+				<align>center</align>
+				<font>o_title_s</font>
+				<label>$INFO[Container(9000).ListItem.Label]</label>
+			</control>
+			<control type="textbox">
+				<top>474</top>
+				<width>640</width>
+				<height>100</height>
+				<align>center</align>
+				<font>o_small</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Container(9000).ListItem.Property(desc)]</label>
+			</control>
+		</control>
+
+		<control type="list" id="9000">
+			<left>960</left>
+			<top>150</top>
+			<width>860</width>
+			<height>900</height>
+			<onleft>noop</onleft>
+			<onright>noop</onright>
+			<scrolltime tween="cubic" easing="out">240</scrolltime>
+			<animation effect="fade" start="0" end="100" time="350">WindowOpen</animation>
+			<animation effect="slide" start="40,0" end="0,0" time="400" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<itemlayout width="860" height="84">
+				<control type="image">
+					<width>860</width>
+					<height>76</height>
+					<texture border="18" colordiffuse="fill_button_dim">orchard/rr16.png</texture>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<width>700</width>
+					<height>76</height>
+					<aligny>center</aligny>
+					<font>o_row</font>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="image">
+					<left>808</left>
+					<top>26</top>
+					<width>16</width>
+					<height>24</height>
+					<texture colordiffuse="text_tertiary">orchard/chevron.png</texture>
+				</control>
+			</itemlayout>
+			<focusedlayout width="860" height="84">
+				<control type="group">
+					<animation type="Focus" reversible="false"><effect type="zoom" start="100" end="102" time="200" tween="cubic" easing="out" center="430,38" /></animation>
+					<animation type="UnFocus" reversible="false"><effect type="zoom" start="102" end="100" time="160" center="430,38" /></animation>
+					<control type="image">
+						<width>860</width>
+						<height>76</height>
+						<texture border="18" colordiffuse="white">orchard/rr16.png</texture>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<width>700</width>
+						<height>76</height>
+						<aligny>center</aligny>
+						<font>o_row</font>
+						<textcolor>focus_text</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="image">
+						<left>808</left>
+						<top>26</top>
+						<width>16</width>
+						<height>24</height>
+						<texture colordiffuse="focus_subtext">orchard/chevron.png</texture>
+					</control>
+				</control>
+			</focusedlayout>
+			<content>
+				<item>
+					<label>$LOCALIZE[14200]</label>
+					<icon>orchard/tiles/settings_player.png</icon>
+					<property name="desc">$LOCALIZE[31850]</property>
+					<onclick>ActivateWindow(PlayerSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[14211]</label>
+					<icon>orchard/tiles/settings_media.png</icon>
+					<property name="desc">$LOCALIZE[31851]</property>
+					<onclick>ActivateWindow(MediaSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[14206]</label>
+					<icon>orchard/tiles/settings_interface.png</icon>
+					<property name="desc">$LOCALIZE[31855]</property>
+					<onclick>ActivateWindow(InterfaceSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[166]</label>
+					<icon>orchard/tiles/settings_skin.png</icon>
+					<property name="desc">$LOCALIZE[31862]</property>
+					<onclick>ActivateWindow(SkinSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[13000]</label>
+					<icon>orchard/tiles/settings_system.png</icon>
+					<property name="desc">$LOCALIZE[31857]</property>
+					<onclick>ActivateWindow(SystemSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[14036]</label>
+					<icon>orchard/tiles/settings_network.png</icon>
+					<property name="desc">$LOCALIZE[31853]</property>
+					<onclick>ActivateWindow(ServiceSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[24001]</label>
+					<icon>orchard/tiles/settings_addons.png</icon>
+					<property name="desc">$LOCALIZE[31858]</property>
+					<onclick>ActivateWindow(AddonBrowser)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[14204]</label>
+					<icon>orchard/tiles/settings_livetv.png</icon>
+					<property name="desc">$LOCALIZE[31852]</property>
+					<onclick>ActivateWindow(PVRSettings)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[15016]</label>
+					<icon>orchard/tiles/settings_games.png</icon>
+					<property name="desc">$LOCALIZE[31854]</property>
+					<onclick>ActivateWindow(GameSettings)</onclick>
+					<visible>System.GetBool(gamesgeneral.enable)</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13200]</label>
+					<icon>orchard/tiles/settings_profiles.png</icon>
+					<property name="desc">$LOCALIZE[31856]</property>
+					<onclick>ActivateWindow(Profiles)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[10003]</label>
+					<icon>orchard/tiles/settings_filemanager.png</icon>
+					<property name="desc">$LOCALIZE[31859]</property>
+					<onclick>ActivateWindow(FileManager)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[138]</label>
+					<icon>orchard/tiles/settings_sysinfo.png</icon>
+					<property name="desc">$LOCALIZE[31860]</property>
+					<onclick>ActivateWindow(SystemInfo)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[31067]</label>
+					<icon>orchard/tiles/settings_eventlog.png</icon>
+					<property name="desc">$LOCALIZE[31861]</property>
+					<onclick>ActivateWindow(EventLog)</onclick>
+				</item>
+				<item>
+					<label>LibreELEC</label>
+					<icon>orchard/tiles/settings_system.png</icon>
+					<onclick>RunAddon(service.libreelec.settings)</onclick>
+					<visible>System.AddonIsEnabled(service.libreelec.settings)</visible>
+				</item>
+			</content>
+		</control>
+	</controls>
+</window>

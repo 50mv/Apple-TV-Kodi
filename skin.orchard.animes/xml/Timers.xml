@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timers>
+    <timer>
+        <name>autoclosevideoosd</name>
+        <description>Timer to auto close the video OSD (if enabled in the skin settings)</description>
+        <start reset="true">Window.IsActive(videoosd) + Skin.HasSetting(OSDAutoClose) + !String.IsEqual(window(home).Property(settingslist_content),osd) + !Window.IsActive(osdsubtitlesettings) + !Window.IsActive(osdaudiosettings) + !Window.IsActive(osdvideosettings) + !Window.IsActive(OSDCMSSettings)</start>
+        <reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 1) | String.IsEqual(window(home).Property(settingslist_content),osd) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(OSDCMSSettings)</reset>
+        <stop>!Window.IsActive(videoosd) | String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 4) | !String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd),Skin.Numeric(OSDAutoCloseTime))</stop>
+        <onstop>Dialog.Close(videoosd)</onstop>
+    </timer>
+    <timer>
+        <name>1109_topbaroverlay</name>
+        <description>A timer that is activated when the topbaroverlay is loaded and stops automatically after 5 seconds (or playback is resumed)</description>
+        <start reset="true">[Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo)] | [Window.IsActive(1109) + [Player.Seeking | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(1)]]</start>
+        <reset>Player.Seeking | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(1)</reset>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(1109_topbaroverlay),5) | Player.Playing</stop>
+    </timer>
+    <timer>
+        <name>orchard_home_focus</name>
+        <description>Orchard: on Home, if nothing has focus (for example the featured banner disappeared because there is nothing to show yet), send focus back through the page router, which picks the setup buttons when Home is empty</description>
+        <start reset="true">Window.IsActive(home) + String.IsEmpty(System.CurrentControlId) + !System.HasActiveModalDialog</start>
+        <stop>!String.IsEmpty(System.CurrentControlId) | !Window.IsActive(home) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_home_focus),2)</stop>
+        <onstart>SetFocus(9001)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_filled_5</name>
+        <description>The page was empty and just got something to show: move focus from the hidden buttons to its content</description>
+        <start reset="true">Window.IsActive(home) + [Control.HasFocus(5951) | Control.HasFocus(5952) | Control.HasFocus(5953)] + Integer.IsGreater(Container(5011).NumItems,0)</start>
+        <stop>![Control.HasFocus(5951) | Control.HasFocus(5952) | Control.HasFocus(5953)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_filled_5),2)</stop>
+        <onstart>SetFocus(5001)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_filled_7</name>
+        <description>The page was empty and just got something to show: move focus from the hidden buttons to its content</description>
+        <start reset="true">Window.IsActive(home) + [Control.HasFocus(7951) | Control.HasFocus(7952) | Control.HasFocus(7953)] + Integer.IsGreater(Container(7011).NumItems,0)</start>
+        <stop>![Control.HasFocus(7951) | Control.HasFocus(7952) | Control.HasFocus(7953)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_filled_7),2)</stop>
+        <onstart>SetFocus(7001)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_first_1120</name>
+        <description>Page 1120 was opened from another page: start on its first item (coming back from playback keeps the position)</description>
+        <start>Window.IsActive(1120) + !String.IsEmpty(Window(home).Property(OrchardFirst1120)) + Integer.IsGreater(Container(1252).NumItems,0) + !Container(1252).IsUpdating</start>
+        <stop>String.IsEmpty(Window(home).Property(OrchardFirst1120))</stop>
+        <onstart>SetFocus(1252,0,absolute)</onstart>
+        <onstart>ClearProperty(OrchardFirst1120,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_first_1122</name>
+        <description>Page 1122 was opened from another page: start on its first item (coming back from playback keeps the position)</description>
+        <start>Window.IsActive(1122) + !String.IsEmpty(Window(home).Property(OrchardFirst1122)) + Integer.IsGreater(Container(1254).NumItems,0) + !Container(1254).IsUpdating</start>
+        <stop>String.IsEmpty(Window(home).Property(OrchardFirst1122))</stop>
+        <onstart>SetFocus(1254,0,absolute)</onstart>
+        <onstart>ClearProperty(OrchardFirst1122,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_first_1121</name>
+        <description>Page 1121 was opened from another page: start on its first item (coming back from playback keeps the position)</description>
+        <start>Window.IsActive(1121) + !String.IsEmpty(Window(home).Property(OrchardFirst1121)) + Integer.IsGreater(Container(1253).NumItems,0) + !Container(1253).IsUpdating</start>
+        <stop>String.IsEmpty(Window(home).Property(OrchardFirst1121))</stop>
+        <onstart>SetFocus(1253,0,absolute)</onstart>
+        <onstart>ClearProperty(OrchardFirst1121,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_info_season</name>
+        <description>Page of a show: select the season of the episode the main button plays</description>
+        <start>Window.IsActive(movieinformation) + Control.HasFocus(5008) + String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5224).NumItems,0) + !Container(5224).IsUpdating + Integer.IsGreater(Container(5211).NumItems,0) + !Container(5211).IsUpdating</start>
+        <stop>!Window.IsActive(movieinformation)</stop>
+        <!-- the rows get the focus for an instant: the page must not scroll for it -->
+        <onstart>SetProperty(OrchardInfoSetup,1,home)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(0).Season,Container(5224).ListItem.Season)">SetFocus(5211,0,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(1).Season,Container(5224).ListItem.Season)">SetFocus(5211,1,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(2).Season,Container(5224).ListItem.Season)">SetFocus(5211,2,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(3).Season,Container(5224).ListItem.Season)">SetFocus(5211,3,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(4).Season,Container(5224).ListItem.Season)">SetFocus(5211,4,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(5).Season,Container(5224).ListItem.Season)">SetFocus(5211,5,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(6).Season,Container(5224).ListItem.Season)">SetFocus(5211,6,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(7).Season,Container(5224).ListItem.Season)">SetFocus(5211,7,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(8).Season,Container(5224).ListItem.Season)">SetFocus(5211,8,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(9).Season,Container(5224).ListItem.Season)">SetFocus(5211,9,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(10).Season,Container(5224).ListItem.Season)">SetFocus(5211,10,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(11).Season,Container(5224).ListItem.Season)">SetFocus(5211,11,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(12).Season,Container(5224).ListItem.Season)">SetFocus(5211,12,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(13).Season,Container(5224).ListItem.Season)">SetFocus(5211,13,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(14).Season,Container(5224).ListItem.Season)">SetFocus(5211,14,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(15).Season,Container(5224).ListItem.Season)">SetFocus(5211,15,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(16).Season,Container(5224).ListItem.Season)">SetFocus(5211,16,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(17).Season,Container(5224).ListItem.Season)">SetFocus(5211,17,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(18).Season,Container(5224).ListItem.Season)">SetFocus(5211,18,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(19).Season,Container(5224).ListItem.Season)">SetFocus(5211,19,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(20).Season,Container(5224).ListItem.Season)">SetFocus(5211,20,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(21).Season,Container(5224).ListItem.Season)">SetFocus(5211,21,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(22).Season,Container(5224).ListItem.Season)">SetFocus(5211,22,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(23).Season,Container(5224).ListItem.Season)">SetFocus(5211,23,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(24).Season,Container(5224).ListItem.Season)">SetFocus(5211,24,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(25).Season,Container(5224).ListItem.Season)">SetFocus(5211,25,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(26).Season,Container(5224).ListItem.Season)">SetFocus(5211,26,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(27).Season,Container(5224).ListItem.Season)">SetFocus(5211,27,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(28).Season,Container(5224).ListItem.Season)">SetFocus(5211,28,absolute)</onstart>
+        <onstart condition="String.IsEqual(Container(5211).ListItemAbsolute(29).Season,Container(5224).ListItem.Season)">SetFocus(5211,29,absolute)</onstart>
+        <onstart>SetFocus(5008)</onstart>
+        <onstart>ClearProperty(OrchardInfoSetup,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_info_episode</name>
+        <description>Page of a show: then select that episode in the row</description>
+        <start>Window.IsActive(movieinformation) + Control.HasFocus(5008) + String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5224).NumItems,0) + !Container(5224).IsUpdating + !Container(5225).IsUpdating + !Container(5212).IsUpdating + String.IsEqual(Container(5212).ListItemAbsolute(0).Season,Container(5224).ListItem.Season)</start>
+        <stop>!Window.IsActive(movieinformation)</stop>
+        <!-- the rows get the focus for an instant: the page must not scroll for it -->
+        <onstart>SetProperty(OrchardInfoSetup,1,home)</onstart>
+        <onstart>SetFocus(5212,$INFO[Container(5225).NumItems],absolute)</onstart>
+        <onstart>SetFocus(5008)</onstart>
+        <onstart>ClearProperty(OrchardInfoSetup,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_resume_button</name>
+        <description>Page of a show, chained episodes: resume an episode (OrchardPlay) and note the ones to queue after it</description>
+        <start>Window.IsActive(movieinformation) + String.IsEqual(Window(home).Property(OrchardResume),button)</start>
+        <stop>String.IsEmpty(Window(home).Property(OrchardResume))</stop>
+        <onstart condition="Player.HasMedia">PlayerControl(Stop)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(0).FileNameAndPath)">SetProperty(OrchardNext1,$ESCINFO[Container(5226).ListItemAbsolute(0).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(1).FileNameAndPath)">SetProperty(OrchardNext2,$ESCINFO[Container(5226).ListItemAbsolute(1).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(2).FileNameAndPath)">SetProperty(OrchardNext3,$ESCINFO[Container(5226).ListItemAbsolute(2).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(3).FileNameAndPath)">SetProperty(OrchardNext4,$ESCINFO[Container(5226).ListItemAbsolute(3).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(4).FileNameAndPath)">SetProperty(OrchardNext5,$ESCINFO[Container(5226).ListItemAbsolute(4).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(5).FileNameAndPath)">SetProperty(OrchardNext6,$ESCINFO[Container(5226).ListItemAbsolute(5).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(6).FileNameAndPath)">SetProperty(OrchardNext7,$ESCINFO[Container(5226).ListItemAbsolute(6).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(7).FileNameAndPath)">SetProperty(OrchardNext8,$ESCINFO[Container(5226).ListItemAbsolute(7).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(8).FileNameAndPath)">SetProperty(OrchardNext9,$ESCINFO[Container(5226).ListItemAbsolute(8).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(9).FileNameAndPath)">SetProperty(OrchardNext10,$ESCINFO[Container(5226).ListItemAbsolute(9).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(10).FileNameAndPath)">SetProperty(OrchardNext11,$ESCINFO[Container(5226).ListItemAbsolute(10).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(11).FileNameAndPath)">SetProperty(OrchardNext12,$ESCINFO[Container(5226).ListItemAbsolute(11).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(12).FileNameAndPath)">SetProperty(OrchardNext13,$ESCINFO[Container(5226).ListItemAbsolute(12).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(13).FileNameAndPath)">SetProperty(OrchardNext14,$ESCINFO[Container(5226).ListItemAbsolute(13).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(14).FileNameAndPath)">SetProperty(OrchardNext15,$ESCINFO[Container(5226).ListItemAbsolute(14).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(15).FileNameAndPath)">SetProperty(OrchardNext16,$ESCINFO[Container(5226).ListItemAbsolute(15).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(16).FileNameAndPath)">SetProperty(OrchardNext17,$ESCINFO[Container(5226).ListItemAbsolute(16).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(17).FileNameAndPath)">SetProperty(OrchardNext18,$ESCINFO[Container(5226).ListItemAbsolute(17).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(18).FileNameAndPath)">SetProperty(OrchardNext19,$ESCINFO[Container(5226).ListItemAbsolute(18).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(19).FileNameAndPath)">SetProperty(OrchardNext20,$ESCINFO[Container(5226).ListItemAbsolute(19).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(20).FileNameAndPath)">SetProperty(OrchardNext21,$ESCINFO[Container(5226).ListItemAbsolute(20).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(21).FileNameAndPath)">SetProperty(OrchardNext22,$ESCINFO[Container(5226).ListItemAbsolute(21).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(22).FileNameAndPath)">SetProperty(OrchardNext23,$ESCINFO[Container(5226).ListItemAbsolute(22).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(23).FileNameAndPath)">SetProperty(OrchardNext24,$ESCINFO[Container(5226).ListItemAbsolute(23).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(24).FileNameAndPath)">SetProperty(OrchardNext25,$ESCINFO[Container(5226).ListItemAbsolute(24).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(25).FileNameAndPath)">SetProperty(OrchardNext26,$ESCINFO[Container(5226).ListItemAbsolute(25).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(26).FileNameAndPath)">SetProperty(OrchardNext27,$ESCINFO[Container(5226).ListItemAbsolute(26).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(27).FileNameAndPath)">SetProperty(OrchardNext28,$ESCINFO[Container(5226).ListItemAbsolute(27).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(28).FileNameAndPath)">SetProperty(OrchardNext29,$ESCINFO[Container(5226).ListItemAbsolute(28).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(29).FileNameAndPath)">SetProperty(OrchardNext30,$ESCINFO[Container(5226).ListItemAbsolute(29).FileNameAndPath],home)</onstart>
+        <onstart>Dialog.Close(all,true)</onstart>
+        <onstart>Playlist.Clear</onstart>
+        <onstart>QueueMedia($ESCINFO[Window(home).Property(OrchardPlay)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(0).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext1)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(1).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext2)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(2).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext3)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(3).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext4)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(4).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext5)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(5).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext6)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(6).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext7)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(7).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext8)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(8).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext9)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(9).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext10)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(10).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext11)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(11).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext12)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(12).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext13)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(13).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext14)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(14).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext15)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(15).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext16)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(16).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext17)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(17).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext18)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(18).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext19)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(19).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext20)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(20).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext21)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(21).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext22)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(22).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext23)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(23).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext24)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(24).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext25)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(25).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext26)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(26).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext27)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(27).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext28)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(28).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext29)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5226).ListItemAbsolute(29).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext30)],resume)</onstart>
+        <onstart>Playlist.PlayOffset(video,0)</onstart>
+        <onstart condition="Player.HasMedia">ActivateWindow(fullscreenvideo)</onstart>
+        <onstart>ClearProperty(OrchardResume,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_resume_card</name>
+        <description>Page of a show, chained episodes: resume an episode (OrchardPlay) and note the ones to queue after it</description>
+        <start>Window.IsActive(movieinformation) + String.IsEqual(Window(home).Property(OrchardResume),card)</start>
+        <stop>String.IsEmpty(Window(home).Property(OrchardResume))</stop>
+        <onstart condition="Player.HasMedia">PlayerControl(Stop)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(1).FileNameAndPath)">SetProperty(OrchardNext1,$ESCINFO[Container(5212).ListItemNoWrap(1).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(2).FileNameAndPath)">SetProperty(OrchardNext2,$ESCINFO[Container(5212).ListItemNoWrap(2).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(3).FileNameAndPath)">SetProperty(OrchardNext3,$ESCINFO[Container(5212).ListItemNoWrap(3).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(4).FileNameAndPath)">SetProperty(OrchardNext4,$ESCINFO[Container(5212).ListItemNoWrap(4).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(5).FileNameAndPath)">SetProperty(OrchardNext5,$ESCINFO[Container(5212).ListItemNoWrap(5).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(6).FileNameAndPath)">SetProperty(OrchardNext6,$ESCINFO[Container(5212).ListItemNoWrap(6).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(7).FileNameAndPath)">SetProperty(OrchardNext7,$ESCINFO[Container(5212).ListItemNoWrap(7).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(8).FileNameAndPath)">SetProperty(OrchardNext8,$ESCINFO[Container(5212).ListItemNoWrap(8).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(9).FileNameAndPath)">SetProperty(OrchardNext9,$ESCINFO[Container(5212).ListItemNoWrap(9).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(10).FileNameAndPath)">SetProperty(OrchardNext10,$ESCINFO[Container(5212).ListItemNoWrap(10).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(11).FileNameAndPath)">SetProperty(OrchardNext11,$ESCINFO[Container(5212).ListItemNoWrap(11).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(12).FileNameAndPath)">SetProperty(OrchardNext12,$ESCINFO[Container(5212).ListItemNoWrap(12).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(13).FileNameAndPath)">SetProperty(OrchardNext13,$ESCINFO[Container(5212).ListItemNoWrap(13).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(14).FileNameAndPath)">SetProperty(OrchardNext14,$ESCINFO[Container(5212).ListItemNoWrap(14).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(15).FileNameAndPath)">SetProperty(OrchardNext15,$ESCINFO[Container(5212).ListItemNoWrap(15).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(16).FileNameAndPath)">SetProperty(OrchardNext16,$ESCINFO[Container(5212).ListItemNoWrap(16).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(17).FileNameAndPath)">SetProperty(OrchardNext17,$ESCINFO[Container(5212).ListItemNoWrap(17).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(18).FileNameAndPath)">SetProperty(OrchardNext18,$ESCINFO[Container(5212).ListItemNoWrap(18).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(19).FileNameAndPath)">SetProperty(OrchardNext19,$ESCINFO[Container(5212).ListItemNoWrap(19).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(20).FileNameAndPath)">SetProperty(OrchardNext20,$ESCINFO[Container(5212).ListItemNoWrap(20).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(21).FileNameAndPath)">SetProperty(OrchardNext21,$ESCINFO[Container(5212).ListItemNoWrap(21).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(22).FileNameAndPath)">SetProperty(OrchardNext22,$ESCINFO[Container(5212).ListItemNoWrap(22).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(23).FileNameAndPath)">SetProperty(OrchardNext23,$ESCINFO[Container(5212).ListItemNoWrap(23).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(24).FileNameAndPath)">SetProperty(OrchardNext24,$ESCINFO[Container(5212).ListItemNoWrap(24).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(25).FileNameAndPath)">SetProperty(OrchardNext25,$ESCINFO[Container(5212).ListItemNoWrap(25).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(26).FileNameAndPath)">SetProperty(OrchardNext26,$ESCINFO[Container(5212).ListItemNoWrap(26).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(27).FileNameAndPath)">SetProperty(OrchardNext27,$ESCINFO[Container(5212).ListItemNoWrap(27).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(28).FileNameAndPath)">SetProperty(OrchardNext28,$ESCINFO[Container(5212).ListItemNoWrap(28).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(29).FileNameAndPath)">SetProperty(OrchardNext29,$ESCINFO[Container(5212).ListItemNoWrap(29).FileNameAndPath],home)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(30).FileNameAndPath)">SetProperty(OrchardNext30,$ESCINFO[Container(5212).ListItemNoWrap(30).FileNameAndPath],home)</onstart>
+        <onstart>Dialog.Close(all,true)</onstart>
+        <onstart>Playlist.Clear</onstart>
+        <onstart>QueueMedia($ESCINFO[Window(home).Property(OrchardPlay)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(1).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext1)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(2).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext2)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(3).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext3)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(4).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext4)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(5).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext5)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(6).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext6)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(7).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext7)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(8).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext8)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(9).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext9)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(10).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext10)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(11).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext11)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(12).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext12)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(13).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext13)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(14).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext14)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(15).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext15)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(16).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext16)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(17).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext17)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(18).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext18)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(19).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext19)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(20).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext20)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(21).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext21)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(22).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext22)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(23).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext23)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(24).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext24)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(25).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext25)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(26).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext26)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(27).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext27)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(28).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext28)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(29).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext29)],resume)</onstart>
+        <onstart condition="!String.IsEmpty(Container(5212).ListItemNoWrap(30).FileNameAndPath)">QueueMedia($ESCINFO[Window(home).Property(OrchardNext30)],resume)</onstart>
+        <onstart>Playlist.PlayOffset(video,0)</onstart>
+        <onstart condition="Player.HasMedia">ActivateWindow(fullscreenvideo)</onstart>
+        <onstart>ClearProperty(OrchardResume,home)</onstart>
+    </timer>
+    <timer>
+        <name>orchard_banner_3</name>
+        <description>Home: notes the banner of page 3000 once it has finished sliding (its rating badge, which does not slide, shows only then)</description>
+        <start>Window.IsActive(home) + Control.IsVisible(3011) + !String.IsEqual(Container(3011).CurrentItem,Window(home).Property(OrchardBanner3))</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_banner_3),1)</stop>
+        <onstop>SetProperty(OrchardBanner3,$INFO[Container(3011).CurrentItem],home)</onstop>
+    </timer>
+    <timer>
+        <name>orchard_banner_4</name>
+        <description>Home: notes the banner of page 4000 once it has finished sliding (its rating badge, which does not slide, shows only then)</description>
+        <start>Window.IsActive(home) + Control.IsVisible(4011) + !String.IsEqual(Container(4011).CurrentItem,Window(home).Property(OrchardBanner4))</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_banner_4),1)</stop>
+        <onstop>SetProperty(OrchardBanner4,$INFO[Container(4011).CurrentItem],home)</onstop>
+    </timer>
+    <timer>
+        <name>orchard_banner_5</name>
+        <description>Home: notes the banner of page 5000 once it has finished sliding (its rating badge, which does not slide, shows only then)</description>
+        <start>Window.IsActive(home) + Control.IsVisible(5011) + !String.IsEqual(Container(5011).CurrentItem,Window(home).Property(OrchardBanner5))</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_banner_5),1)</stop>
+        <onstop>SetProperty(OrchardBanner5,$INFO[Container(5011).CurrentItem],home)</onstop>
+    </timer>
+    <timer>
+        <name>orchard_banner_7</name>
+        <description>Home: notes the banner of page 7000 once it has finished sliding (its rating badge, which does not slide, shows only then)</description>
+        <start>Window.IsActive(home) + Control.IsVisible(7011) + !String.IsEqual(Container(7011).CurrentItem,Window(home).Property(OrchardBanner7))</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(orchard_banner_7),1)</stop>
+        <onstop>SetProperty(OrchardBanner7,$INFO[Container(7011).CurrentItem],home)</onstop>
+    </timer>
+</timers>

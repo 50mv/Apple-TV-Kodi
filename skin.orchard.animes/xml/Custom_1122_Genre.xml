@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Films, shows or animés of a genre.
+     Shown here instead of the library window, so there is no ".." entry whatever Kodi's "Show parent folder items" says.
+     Not page 1120: a collection opened from here would replace the list, and Back would skip it. -->
+<window type="window" id="1122">
+	<defaultcontrol always="false">1254</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>OrchardMediaBackground</include>
+		<control type="group">
+			<include>OrchardViewAnim</include>
+			<control type="panel" id="1254">
+				<left>40</left>
+				<top>130</top>
+				<width>1840</width>
+				<height>950</height>
+				<onup>noop</onup>
+				<ondown>noop</ondown>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<preloaditems>2</preloaditems>
+				<onclick>Action(Info)</onclick>
+				<include content="HomeRow_poster">
+					<param name="id" value="1254" />
+				</include>
+				<content target="videos" sortby="sorttitle" sortorder="ascending">$INFO[Window(home).Property(OrchardGenrePath)]</content>
+			</control>
+		</control>
+		<control type="group">
+			<left>80</left>
+			<top>48</top>
+			<control type="label">
+				<width>1300</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>o_title3</font>
+				<shadowcolor>text_shadow</shadowcolor>
+				<label>$INFO[Window(home).Property(OrchardGenreTitle)]</label>
+			</control>
+			<control type="label">
+				<top>64</top>
+				<width>1300</width>
+				<height>34</height>
+				<font>o_caption1</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(OrchardGenreKind)]$INFO[Container(1254).NumItems,  ·  ]</label>
+			</control>
+		</control>
+		<include>OrchardClock</include>
+	</controls>
+</window>

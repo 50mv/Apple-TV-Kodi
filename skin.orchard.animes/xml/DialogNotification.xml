@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard notification: rounded banner at the top right, like tvOS. -->
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<depth>DepthMax</depth>
+			<top>48</top>
+			<right>60</right>
+			<width>660</width>
+			<height>140</height>
+			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<animation effect="slide" start="720,0" end="0,0" time="380" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="slide" start="0,0" end="720,0" time="300" tween="cubic" easing="in">WindowClose</animation>
+			<control type="image">
+				<left>-50</left>
+				<top>-40</top>
+				<width>760</width>
+				<height>240</height>
+				<texture border="70">orchard/shadows/panel.png</texture>
+			</control>
+			<control type="image">
+				<width>660</width>
+				<height>140</height>
+				<texture border="30" colordiffuse="F22C2C2E">orchard/rr28.png</texture>
+			</control>
+			<control type="image" id="400">
+				<description>avatar</description>
+				<left>26</left>
+				<top>26</top>
+				<width>88</width>
+				<height>88</height>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="fadelabel" id="401">
+				<description>Line 1 Label</description>
+				<left>136</left>
+				<top>28</top>
+				<width>496</width>
+				<height>40</height>
+				<font>o_body_m</font>
+				<aligny>center</aligny>
+				<scrollout>false</scrollout>
+				<pauseatend>2000</pauseatend>
+			</control>
+			<control type="fadelabel" id="402">
+				<description>Line 2 Label</description>
+				<left>136</left>
+				<top>70</top>
+				<width>496</width>
+				<height>40</height>
+				<font>o_small</font>
+				<textcolor>text_secondary</textcolor>
+				<aligny>center</aligny>
+				<scrollout>false</scrollout>
+				<pauseatend>2000</pauseatend>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard busy indicator: tvOS activity spinner on a small dark tile. -->
+<window>
+	<animation effect="fade" start="0" end="100" time="300" delay="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
+			<animation effect="fade" time="300">VisibleChange</animation>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<texture colordiffuse="59000000">orchard/white.png</texture>
+				<visible>!Window.IsVisible(fullscreenvideo) + !Window.IsVisible(FullscreenGame)</visible>
+			</control>
+			<control type="group">
+				<depth>DepthMax</depth>
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>140</width>
+				<height>140</height>
+				<control type="image">
+					<texture border="30" colordiffuse="D91C1C1E">orchard/rr28.png</texture>
+				</control>
+				<control type="image">
+					<left>38</left>
+					<top>38</top>
+					<width>64</width>
+					<height>64</height>
+					<texture>orchard/spinner.png</texture>
+					<animation effect="rotate" end="-360" center="auto" time="1000" loop="true" reversible="false" condition="true">Conditional</animation>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

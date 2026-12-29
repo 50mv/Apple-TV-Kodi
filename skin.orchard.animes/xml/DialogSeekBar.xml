@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard player bar: title, thin rounded progress bar, elapsed and remaining time (tvOS style). -->
+<window>
+	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
+	<visible>![Window.IsActive(sliderdialog) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrguideinfo) | Window.IsActive(1110)]</visible>
+	<visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
+	<depth>DepthOSD</depth>
+	<zorder>0</zorder>
+	<controls>
+		<include>PVRChannelNumberInput</include>
+		<control type="group">
+			<visible>!Player.HasGame</visible>
+			<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+			<animation effect="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
+			<control type="image">
+				<top>560</top>
+				<width>1920</width>
+				<height>520</height>
+				<texture>orchard/gradients/bottom.png</texture>
+			</control>
+
+			<!-- title -->
+			<control type="group">
+				<left>80</left>
+				<top>830</top>
+				<control type="label">
+					<width>1000</width>
+					<height>32</height>
+					<font>o_caption</font>
+					<textcolor>text_secondary</textcolor>
+					<label>$VAR[OSDSubTitle]</label>
+				</control>
+				<control type="label">
+					<top>32</top>
+					<width>1000</width>
+					<height>48</height>
+					<font>o_title_s</font>
+					<label>$VAR[OSDTitle]</label>
+				</control>
+			</control>
+
+			<!-- big time while seeking -->
+			<control type="label">
+				<left>0</left>
+				<top>880</top>
+				<width>1920</width>
+				<height>50</height>
+				<align>center</align>
+				<font>o_title_s</font>
+				<label>$VAR[SeekTimeLabelVar]</label>
+				<visible>Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric) | Player.Forwarding | Player.Rewinding</visible>
+			</control>
+			<control type="label" id="40000">
+				<left>0</left>
+				<top>848</top>
+				<width>1920</width>
+				<height>32</height>
+				<align>center</align>
+				<font>o_caption</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[SeekLabel]</label>
+				<visible>!Player.Paused + !Window.IsVisible(videoosd)</visible>
+			</control>
+
+			<!-- progress -->
+			<control type="group">
+				<left>80</left>
+				<top>956</top>
+				<width>1760</width>
+				<control type="image">
+					<width>1760</width>
+					<height>8</height>
+					<texture border="4" colordiffuse="40FFFFFF">orchard/bar.png</texture>
+				</control>
+				<control type="group">
+					<visible>!VideoPlayer.Content(LiveTV)</visible>
+					<control type="progress">
+						<width>1760</width>
+						<height>8</height>
+						<info>Player.ProgressCache</info>
+						<texturebg border="4" colordiffuse="00FFFFFF">orchard/bar.png</texturebg>
+						<midtexture border="4" colordiffuse="33FFFFFF">orchard/bar.png</midtexture>
+					</control>
+					<control type="progress">
+						<width>1760</width>
+						<height>8</height>
+						<info>Player.Progress</info>
+						<texturebg border="4" colordiffuse="00FFFFFF">orchard/bar.png</texturebg>
+						<midtexture border="4" colordiffuse="white">orchard/bar.png</midtexture>
+					</control>
+					<control type="slider" id="401">
+						<top>-9</top>
+						<width>1760</width>
+						<height>26</height>
+						<texturesliderbar colordiffuse="00FFFFFF">orchard/bar.png</texturesliderbar>
+						<textureslidernib colordiffuse="00FFFFFF">orchard/nib.png</textureslidernib>
+						<textureslidernibfocus colordiffuse="00FFFFFF">orchard/nib.png</textureslidernibfocus>
+						<visible>Player.SeekEnabled + [Player.Seeking | Player.HasPerformedSeek(3) | Window.IsActive(videoosd)]</visible>
+					</control>
+				</control>
+				<control type="group">
+					<visible>VideoPlayer.Content(LiveTV)</visible>
+					<control type="progress">
+						<width>1760</width>
+						<height>8</height>
+						<info>PVR.TimeshiftProgressBufferEnd</info>
+						<texturebg border="4" colordiffuse="00FFFFFF">orchard/bar.png</texturebg>
+						<midtexture border="4" colordiffuse="33FFFFFF">orchard/bar.png</midtexture>
+					</control>
+					<control type="progress">
+						<width>1760</width>
+						<height>8</height>
+						<info>PVR.TimeshiftProgressPlayPos</info>
+						<texturebg border="4" colordiffuse="00FFFFFF">orchard/bar.png</texturebg>
+						<midtexture border="4" colordiffuse="white">orchard/bar.png</midtexture>
+					</control>
+					<control type="slider" id="403">
+						<top>-9</top>
+						<width>1760</width>
+						<height>26</height>
+						<texturesliderbar colordiffuse="00FFFFFF">orchard/bar.png</texturesliderbar>
+						<textureslidernib colordiffuse="00FFFFFF">orchard/nib.png</textureslidernib>
+						<textureslidernibfocus colordiffuse="00FFFFFF">orchard/nib.png</textureslidernibfocus>
+						<visible>Player.SeekEnabled + !Player.ChannelPreviewActive + [Player.Seeking | Player.HasPerformedSeek(3)]</visible>
+					</control>
+				</control>
+				<control type="ranges">
+					<top>0</top>
+					<width>1760</width>
+					<height>8</height>
+					<texturebg colordiffuse="00FFFFFF">orchard/white.png</texturebg>
+					<righttexture colordiffuse="99000000">orchard/white.png</righttexture>
+					<info>Player.Chapters</info>
+				</control>
+				<control type="ranges">
+					<top>0</top>
+					<width>1760</width>
+					<height>8</height>
+					<texturebg colordiffuse="00FFFFFF">orchard/white.png</texturebg>
+					<lefttexture colordiffuse="FFFF453A">orchard/white.png</lefttexture>
+					<midtexture colordiffuse="FFFF453A">orchard/white.png</midtexture>
+					<righttexture colordiffuse="FFFF453A">orchard/white.png</righttexture>
+					<info>Player.Editlist</info>
+				</control>
+			</control>
+
+			<!-- times -->
+			<control type="label">
+				<left>80</left>
+				<top>978</top>
+				<width>600</width>
+				<height>34</height>
+				<font>o_meta</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[OSDElapsed]</label>
+			</control>
+			<control type="label">
+				<left>660</left>
+				<top>978</top>
+				<width>600</width>
+				<height>34</height>
+				<align>center</align>
+				<font>o_meta</font>
+				<textcolor>text_tertiary</textcolor>
+				<label>$INFO[Player.FinishTime,$LOCALIZE[31080] ]</label>
+				<visible>!VideoPlayer.Content(LiveTV) + Player.Paused</visible>
+			</control>
+			<control type="label">
+				<left>1240</left>
+				<top>978</top>
+				<width>600</width>
+				<height>34</height>
+				<align>right</align>
+				<font>o_meta</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$VAR[OSDRemaining]</label>
+			</control>
+
+			<!-- paused badge -->
+			<control type="group">
+				<left>1714</left>
+				<top>48</top>
+				<visible>Player.Paused + !Window.IsVisible(videoosd)</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<control type="image">
+					<width>96</width>
+					<height>96</height>
+					<texture colordiffuse="80000000">orchard/circle96.png</texture>
+				</control>
+				<control type="image">
+					<left>28</left>
+					<top>28</top>
+					<width>40</width>
+					<height>40</height>
+					<texture>osd/fullscreen/buttons/pause.png</texture>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

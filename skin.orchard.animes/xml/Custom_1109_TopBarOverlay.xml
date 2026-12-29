@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orchard shows title and time in the player bar (DialogSeekBar.xml), so Estuary's top bar overlay is switched off. -->
+<window type="dialog" id="1109">
+	<visible>false</visible>
+	<controls />
+</window>

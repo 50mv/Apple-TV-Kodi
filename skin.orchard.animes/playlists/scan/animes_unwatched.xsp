@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<smartplaylist type="tvshows">
+    <name>animes unwatched</name>
+    <match>all</match>
+    <rule field="path" operator="contains">
+        <value>/Anime</value>
+        <value>/Animé</value>
+        <value>\Anime</value>
+        <value>\Animé</value>
+    </rule>
+    <rule field="numwatched" operator="is">
+        <value>0</value>
+    </rule>
+    <rule field="numepisodes" operator="greaterthan">
+        <value>0</value>
+    </rule>
+    <rule field="inprogress" operator="false" />
+    <limit>15</limit>
+    <order direction="ascending">random</order>
+</smartplaylist>

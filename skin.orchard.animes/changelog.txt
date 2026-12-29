@@ -1,0 +1,93 @@
+[B]0.4.11 (Orchard Animés, modified 2026-12-29)[/B]
+- Banner: centred button, "..." at the end of a cut description, even spacing, rating in its frame.
+- Lengths over an hour read "2 h 07".
+
+[B]0.4.10 (Orchard Animés, modified 2026-12-29)[/B]
+- Sidebar: spacing taken from the Apple TV app (profile, rows, alignment). Rows get tighter above 10 entries.
+
+[B]0.4.9 (Orchard Animés, modified 2026-12-29)[/B]
+- Sidebar: the selection keeps a margin on both sides.
+
+[B]0.4.8 (Orchard Animés, modified 2026-12-29)[/B]
+- Sidebar: narrower, with the Kodi profile and the time at the top. The clock at the top right is now an option, off by default.
+
+[B]0.4.7 (Orchard Animés, modified 2026-12-29)[/B]
+- Chained episodes: after a resumed episode comes the next one, not the first of the season.
+- Info page: more room around the scrolling description.
+
+[B]0.4.6 (Orchard Animés, modified 2026-12-29)[/B]
+- Genres open on a page of the skin, without the ".." entry; a click on a poster opens its info page.
+
+[B]0.4.5 (Orchard Animés, modified 2026-12-29)[/B]
+- Info page: the description of the selected episode scrolls; season tabs are no longer cut on the right.
+
+[B]0.4.4 (Orchard Animés, modified 2026-12-29)[/B]
+- Info page of a show: the page no longer moves up and down while it opens.
+
+[B]0.4.3 (Orchard Animés, modified 2026-12-29)[/B]
+- Round cast photos are zoomed out, so that chins are no longer cut.
+
+[B]0.4.2 (Orchard Animés, modified 2026-12-29)[/B]
+- Episode cards: no separate number line when the title is only "Episode N".
+
+[B]0.4.1 (Orchard Animés, modified 2026-12-29)[/B]
+- Info page: round cast photos, ratings without "Rated", centred season tab, previous episode visible at the left edge.
+
+[B]0.4.0 (Orchard Animés, modified 2026-12-29)[/B]
+- Info page laid out like the Apple TV product page: seasons as tabs with their episodes right below, ready to play; cast and director on the right.
+
+[B]0.3.1 (Orchard Animés, modified 2026-12-29)[/B]
+- Info page of a show: the main button plays the right episode (in progress, else first unwatched, else the first one) instead of listing the seasons shown just below.
+- After playback started from an info page, Home stays on the same page instead of moving to the next one.
+- With the rest of the season queued, resuming an episode from the season page no longer starts another one.
+
+[B]0.3.0 (Orchard Animés, modified 2026-12-29)[/B]
+- Seasons, episodes and film collections opened from an info page have their own pages, without the ".." entry. The file manager keeps it.
+- New skin setting: play the rest of the season automatically.
+
+[B]0.2.9 (Orchard Animés, modified 2026-12-29)[/B]
+- Home, Films, Séries, Animés: the banner title and button are visible again after scrolling back up.
+
+[B]0.2.8 (Orchard Animés, modified 2026-12-29)[/B]
+- Info page: title, description and buttons are visible again after scrolling back up.
+- Back from a show opened on Home, Séries or Animés returns to that page, with Back or "..".
+
+[B]0.2.7 (Orchard Animés, modified 2026-12-29)[/B]
+- Animés and TV Shows pages: when empty, they say so and offer buttons, instead of a blank screen where Back did nothing.
+- Any folder whose name starts with Anime or Animé now counts.
+- Rows that were empty now fill up after a library update, without restarting Kodi.
+
+[B]0.2.6 (Orchard Animés, modified 2026-12-29)[/B]
+- Home: episodes in progress, in one row for TV shows and one for animés.
+
+[B]0.2.5 (Orchard Animés, modified 2026-12-29)[/B]
+- TV Shows and Animés: new Continue Watching row, with episodes in progress and their progress bar.
+- Rows of things in progress now appear as soon as there is something in them, without restarting Kodi.
+- Shows in progress are no longer listed under Start Watching too.
+
+[B]0.2.4 (Orchard Animés, modified 2026-12-29)[/B]
+- Genres row is back on TV Shows, without animés, and added to Animés, with animés only.
+
+[B]0.2.3 (Orchard Animés, modified 2026-12-29)[/B]
+- French translation of all Orchard texts.
+- Home: animés have their own row and are left out of the TV show rows.
+- TV Shows page: Genres row removed, as it still listed animés.
+
+[B]0.2.2 (Orchard Animés, modified 2026-12-29)[/B]
+- Skin settings: every sidebar entry has a working show/hide switch; switches that did nothing are gone.
+
+[B]0.2.1 (Orchard Animés, modified 2026-12-29)[/B]
+- Personal variant of Orchard 0.2.1: adds an Animés page (shows stored in a folder named Anime) and leaves them out of the TV Shows page.
+
+[B]0.2.1[/B]
+- Home with nothing to show yet now offers Get Add-ons, Install from Zip File, Add Videos and Settings, instead of a blank screen.
+- Focus can no longer get lost on Home; Back or Left always reaches the sidebar, and moving the mouse to the left edge opens it.
+
+[B]0.2.0[/B]
+- Home is now laid out like the Apple TV app: sidebar (press Back or Left), rotating featured banner, rows of posters.
+- New Movies, TV Shows and Apps pages.
+- Product pages show Seasons, Episodes or the Collection, plus Cast & Crew, with 4K/HDR/rating badges.
+- Apple tvOS type sizes, 80pt margins and 40pt spacing throughout; glass buttons and panels.
+
+[B]0.1.0[/B]
+- First version: Apple TV style home screen, views, info page, player and dialogs.

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard browsing window (layout from Views_Orchard.xml; menu items from Estuary). -->
+<window>
+	<defaultcontrol always="true">55</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<views>55</views>
+	<menucontrol>9000</menucontrol>
+	<controls>
+		<include>OrchardMediaBackground</include>
+		<control type="group">
+			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="$EXP[infodialog_active]">Conditional</animation>
+			<include>OrchardViews</include>
+		</control>
+		<include>OrchardMediaHeader</include>
+		<include>OrchardClock</include>
+		<include>MediaMenuMouseOverlay</include>
+		<control type="group">
+			<include>MediaMenuCommon</include>
+			<control type="grouplist" id="9000">
+					<top>50</top>
+					<include>MediaMenuListCommon</include>
+					<control type="label" id="203">
+						<description>Actions</description>
+						<include>MediaMenuLabelCommon</include>
+						<label>$LOCALIZE[31020]</label>
+					</control>
+					<control type="radiobutton" id="20">
+						<height>80</height>
+						<align>left</align>
+						<aligny>center</aligny>
+						<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+						<texturenofocus />
+						<radioposx>280</radioposx>
+						<textoffsetx>20</textoffsetx>
+						<label>$LOCALIZE[191]</label>
+					</control>
+					<control type="button" id="26">
+						<height>80</height>
+						<align>left</align>
+						<aligny>center</aligny>
+						<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+						<texturenofocus />
+						<textoffsetx>20</textoffsetx>
+						<label />
+					</control>
+					<control type="button" id="21">
+						<height>80</height>
+						<align>left</align>
+						<aligny>center</aligny>
+						<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+						<texturenofocus />
+						<textoffsetx>20</textoffsetx>
+						<label>$LOCALIZE[190]</label>
+					</control>
+					<control type="button" id="22">
+						<height>80</height>
+						<align>left</align>
+						<aligny>center</aligny>
+						<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+						<texturenofocus />
+						<textoffsetx>20</textoffsetx>
+						<label>$LOCALIZE[192]</label>
+					</control>
+					<include>MediaMenuNowPlaying</include>
+				</control>
+			
+		</control>
+	</controls>
+</window>

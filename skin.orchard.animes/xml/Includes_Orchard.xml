@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard: shared building blocks for the Apple TV style screens. -->
+<includes>
+	<!-- ===== Artwork variables ===== -->
+	<variable name="OrchardLandscapeArt">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value condition="String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,musicvideo)">$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="OrchardPosterArt">
+		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="OrchardSquareArt">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.StartsWith(ListItem.Icon,Default)">$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="OrchardFanart">
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart)]</value>
+	</variable>
+	<variable name="OrchardClearlogo">
+		<value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.clearlogo))">$INFO[ListItem.Art(tvshow.clearlogo)]</value>
+	</variable>
+	<!-- Main title: show name for episodes, album for songs -->
+	<variable name="OrchardTitle">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<!-- 45 min, 2 h 07 -->
+	<variable name="OrchardDuration">
+		<value condition="Integer.IsGreater(ListItem.Duration(h),0)">$INFO[ListItem.Duration(h),, h ]$INFO[ListItem.Duration(mm)]</value>
+		<value>$INFO[ListItem.Duration(mins),, min]</value>
+	</variable>
+	<!-- One line of facts, joined with middle dots like tvOS -->
+	<variable name="OrchardMetaLine">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,$LOCALIZE[20373] , ]$INFO[ListItem.Episode,· $LOCALIZE[20359] , ]$INFO[ListItem.Title,· ,]$VAR[OrchardDuration,  ·  ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Label]$INFO[ListItem.Property(TotalEpisodes),  ·  , $LOCALIZE[20360]]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]$INFO[ListItem.Property(TotalSeasons),  ·  , $LOCALIZE[33054]]$VAR[OrchardRatingDot]</value>
+		<value condition="String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Artist]$INFO[ListItem.Year,  ·  ]$INFO[ListItem.Genre,  ·  ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Genre]</value>
+		<value condition="ListItem.IsFolder + String.IsEmpty(ListItem.Year)">$INFO[ListItem.Label2]</value>
+		<value>$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]$VAR[OrchardDuration,  ·  ]$VAR[OrchardRatingDot]</value>
+	</variable>
+	<variable name="OrchardPlot">
+		<value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
+		<value condition="!String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
+		<value condition="!String.IsEmpty(ListItem.AddonSummary)">$INFO[ListItem.AddonSummary]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(Album_Description))">$INFO[ListItem.Property(Album_Description)]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(Artist_Description))">$INFO[ListItem.Property(Artist_Description)]</value>
+	</variable>
+	<!-- Small label under a focused card -->
+	<variable name="OrchardCardLabel">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, E, · ]$INFO[ListItem.Title]</value>
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="OrchardCardSubLabel">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + ListItem.IsResumable">$INFO[ListItem.TVShowTitle]$INFO[ListItem.PercentPlayed,  ·  , %]$VAR[OrchardDuration, / ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(UnWatchedEpisodes))">$INFO[ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[31896]]</value>
+		<value condition="String.IsEqual(ListItem.DBType,album)">$INFO[ListItem.Artist]</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]</value>
+		<value>$INFO[ListItem.Label2]</value>
+	</variable>
+
+	<!-- ===== Background ===== -->
+	<include name="OrchardBackground">
+		<param name="fanart"></param>
+		<param name="fanart_visible">true</param>
+		<definition>
+			<control type="videowindow">
+				<depth>DepthBackground</depth>
+				<include>FullScreenDimensions</include>
+				<visible>Player.HasVideo + !Slideshow.IsActive</visible>
+			</control>
+			<control type="visualisation">
+				<include>FullScreenDimensions</include>
+				<visible>!Slideshow.IsActive + Player.HasAudio + String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia)) + Visualisation.Enabled</visible>
+			</control>
+			<control type="group">
+				<depth>DepthBackground</depth>
+				<visible>![Player.HasVideo | [Player.HasAudio + Visualisation.Enabled + !String.IsEmpty(Visualisation.Name)]] | !String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))</visible>
+				<control type="image">
+					<include>FullScreenDimensions</include>
+					<texture>special://skin/extras/wallpaper.jpg</texture>
+				</control>
+				<control type="image">
+					<include>FullScreenDimensions</include>
+					<aspectratio>scale</aspectratio>
+					<fadetime>500</fadetime>
+					<texture background="true">$PARAM[fanart]</texture>
+					<visible>$PARAM[fanart_visible]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ===== Clock (top right) ===== -->
+	<include name="OrchardClock">
+		<control type="label">
+			<right>80</right>
+			<top>50</top>
+			<width>400</width>
+			<height>50</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>o_clock</font>
+			<visible>Skin.HasSetting(orchard_show_clock)</visible>
+			<shadowcolor>text_shadow</shadowcolor>
+			<label>$INFO[System.Time]</label>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+		</control>
+	</include>
+
+	<!-- ===== Cards (for use inside container layouts) ===== -->
+	<!-- Artwork with rounded corners, placeholder background, progress and watched badge -->
+	<include name="OrchardCardBody">
+		<param name="w">352</param>
+		<param name="h">198</param>
+		<param name="mask">orchard/masks/shelf_l.png</param>
+		<param name="art">$VAR[OrchardLandscapeArt]</param>
+		<param name="aspect">scale</param>
+		<param name="bar_w">320</param>
+		<param name="bar_y">176</param>
+		<param name="badge_x">306</param>
+		<param name="icon_x">116</param>
+		<param name="icon_y">39</param>
+		<param name="icon_w">120</param>
+		<param name="icon_h">120</param>
+		<definition>
+			<control type="image">
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="18" colordiffuse="fill_card">orchard/rr16.png</texture>
+			</control>
+			<control type="image">
+				<left>$PARAM[icon_x]</left>
+				<top>$PARAM[icon_y]</top>
+				<width>$PARAM[icon_w]</width>
+				<height>$PARAM[icon_h]</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="99FFFFFF">$INFO[ListItem.Icon]</texture>
+				<visible>String.StartsWith(ListItem.Icon,Default)</visible>
+			</control>
+			<control type="image">
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<aspectratio scalediffuse="false">$PARAM[aspect]</aspectratio>
+				<texture diffuse="$PARAM[mask]" background="true">$PARAM[art]</texture>
+			</control>
+			<control type="group">
+				<visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)</visible>
+				<control type="image">
+					<left>14</left>
+					<top>$PARAM[bar_y]</top>
+					<width>$PARAM[bar_w]</width>
+					<height>8</height>
+					<texture border="4" colordiffuse="80000000">orchard/bar.png</texture>
+				</control>
+				<control type="progress">
+					<left>16</left>
+					<top>$PARAM[bar_y]</top>
+					<width>$PARAM[bar_w]</width>
+					<height>6</height>
+					<info>ListItem.PercentPlayed</info>
+					<texturebg border="3" colordiffuse="59FFFFFF">orchard/bar.png</texturebg>
+					<midtexture border="3" colordiffuse="FFFFFFFF">orchard/bar.png</midtexture>
+				</control>
+			</control>
+			<control type="group">
+				<left>$PARAM[badge_x]</left>
+				<top>12</top>
+				<width>34</width>
+				<height>34</height>
+				<visible>Integer.IsGreater(ListItem.Playcount,0) + !ListItem.IsFolder</visible>
+				<control type="image">
+					<texture colordiffuse="E6FFFFFF">orchard/circle48.png</texture>
+				</control>
+				<control type="image">
+					<left>6</left>
+					<top>6</top>
+					<width>22</width>
+					<height>22</height>
+					<texture colordiffuse="focus_text">orchard/check.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Focused card: lifts, casts a shadow, and shows its title underneath -->
+	<include name="OrchardFocusedCard">
+		<param name="id">0</param>
+		<param name="x">0</param>
+		<param name="y">0</param>
+		<param name="w">352</param>
+		<param name="h">198</param>
+		<param name="bar_y">176</param>
+		<param name="badge_x">306</param>
+		<param name="sw">472</param>
+		<param name="sh">318</param>
+		<param name="icon_x">116</param>
+		<param name="icon_y">39</param>
+		<param name="icon_w">120</param>
+		<param name="icon_h">120</param>
+		<param name="cx">176</param>
+		<param name="cy">99</param>
+		<param name="zoom">110</param>
+		<param name="mask">orchard/masks/shelf_l.png</param>
+		<param name="art">$VAR[OrchardLandscapeArt]</param>
+		<param name="aspect">scale</param>
+		<param name="bar_w">320</param>
+		<param name="label_y">212</param>
+		<param name="label_w">352</param>
+		<param name="label_x">0</param>
+		<param name="label_align">center</param>
+		<param name="label">$VAR[OrchardCardLabel]</param>
+		<param name="sublabel">$VAR[OrchardCardSubLabel]</param>
+		<param name="show_label">true</param>
+		<param name="sheen">false</param>
+		<definition>
+			<control type="group">
+				<left>$PARAM[x]</left>
+				<top>$PARAM[y]</top>
+				<animation type="Focus" reversible="false">
+					<effect type="zoom" start="100" end="$PARAM[zoom]" time="260" tween="cubic" easing="out" center="$PARAM[cx],$PARAM[cy]" />
+				</animation>
+				<animation type="UnFocus" reversible="false">
+					<effect type="zoom" start="$PARAM[zoom]" end="100" time="200" tween="cubic" easing="out" center="$PARAM[cx],$PARAM[cy]" />
+				</animation>
+				<control type="image">
+					<left>-60</left>
+					<top>-44</top>
+					<width>$PARAM[sw]</width>
+					<height>$PARAM[sh]</height>
+					<texture border="70" colordiffuse="B3FFFFFF">orchard/shadows/soft.png</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+					<animation effect="fade" time="200">VisibleChange</animation>
+				</control>
+				<include content="OrchardCardBody">
+					<param name="w" value="$PARAM[w]" />
+					<param name="h" value="$PARAM[h]" />
+					<param name="mask" value="$PARAM[mask]" />
+					<param name="art" value="$PARAM[art]" />
+					<param name="aspect" value="$PARAM[aspect]" />
+					<param name="bar_w" value="$PARAM[bar_w]" />
+					<param name="bar_y" value="$PARAM[bar_y]" />
+					<param name="badge_x" value="$PARAM[badge_x]" />
+					<param name="icon_x" value="$PARAM[icon_x]" />
+					<param name="icon_y" value="$PARAM[icon_y]" />
+					<param name="icon_w" value="$PARAM[icon_w]" />
+					<param name="icon_h" value="$PARAM[icon_h]" />
+				</include>
+				<include content="OrchardSheen">
+					<param name="id" value="$PARAM[id]" />
+					<param name="w" value="$PARAM[w]" />
+					<param name="h" value="$PARAM[h]" />
+					<param name="mask" value="$PARAM[mask]" />
+					<param name="visible" value="$PARAM[sheen]" />
+				</include>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus($PARAM[id]) + $PARAM[show_label]</visible>
+				<animation effect="fade" start="0" end="100" time="200" delay="80">Visible</animation>
+				<control type="label">
+					<left>$PARAM[label_x]</left>
+					<top>$PARAM[label_y]</top>
+					<width>$PARAM[label_w]</width>
+					<height>34</height>
+					<align>$PARAM[label_align]</align>
+					<font>o_caption</font>
+					<scroll>true</scroll>
+					<label>$PARAM[label]</label>
+				</control>
+				<control type="label">
+					<left>$PARAM[label_x]</left>
+					<top>$PARAM[label_y]</top>
+					<width>$PARAM[label_w]</width>
+					<height>34</height>
+					<textoffsety>32</textoffsety>
+					<align>$PARAM[label_align]</align>
+					<font>o_tiny</font>
+					<textcolor>text_secondary</textcolor>
+					<label>$PARAM[sublabel]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Specular sheen and glass rim on a focused card -->
+	<include name="OrchardSheen">
+		<param name="visible">true</param>
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible] + Control.HasFocus($PARAM[id])</visible>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>$PARAM[h]</height>
+					<texture diffuse="$PARAM[mask]">orchard/sheen.png</texture>
+				</control>
+				<control type="image">
+					<width>$PARAM[w]</width>
+					<height>$PARAM[h]</height>
+					<texture border="18">orchard/glass/card.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Lift any card content when focused: zoom, shadow, sheen -->
+	<include name="OrchardLift">
+		<param name="zoom">108</param>
+		<param name="content">HomeAppCard</param>
+		<definition>
+			<control type="group">
+				<animation type="Focus" reversible="false">
+					<effect type="zoom" start="100" end="$PARAM[zoom]" time="260" tween="cubic" easing="out" center="auto" />
+				</animation>
+				<animation type="UnFocus" reversible="false">
+					<effect type="zoom" start="$PARAM[zoom]" end="100" time="200" tween="cubic" easing="out" center="auto" />
+				</animation>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<control type="image">
+					<left>-60</left>
+					<top>-44</top>
+					<right>-60</right>
+					<bottom>-76</bottom>
+					<texture border="70" colordiffuse="B3FFFFFF">orchard/shadows/soft.png</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<include content="$PARAM[content]" />
+				<include content="OrchardSheen">
+					<param name="id" value="$PARAM[id]" />
+					<param name="w" value="$PARAM[w]" />
+					<param name="h" value="$PARAM[h]" />
+					<param name="mask" value="$PARAM[mask]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ===== Buttons ===== -->
+	<!-- Pill button: translucent when idle, white with dark text when focused -->
+	<include name="OrchardPill">
+		<param name="height">64</param>
+		<param name="font">o_button</param>
+		<definition>
+			<height>$PARAM[height]</height>
+			<font>$PARAM[font]</font>
+			<align>center</align>
+			<aligny>center</aligny>
+			<textoffsetx>34</textoffsetx>
+			<textcolor>white</textcolor>
+			<focusedcolor>focus_text</focusedcolor>
+			<disabledcolor>disabled</disabledcolor>
+			<texturefocus border="34" colordiffuse="white">orchard/rr32.png</texturefocus>
+			<texturenofocus border="34">orchard/glass/button.png</texturenofocus>
+			<alttexturefocus border="34" colordiffuse="white">orchard/rr32.png</alttexturefocus>
+			<alttexturenofocus border="34">orchard/glass/button.png</alttexturenofocus>
+			<pulseonselect>false</pulseonselect>
+			<animation effect="zoom" start="100" end="106" time="200" tween="cubic" easing="out" center="auto" reversible="false">Focus</animation>
+			<animation effect="zoom" start="106" end="100" time="160" tween="cubic" easing="out" center="auto" reversible="false">UnFocus</animation>
+		</definition>
+	</include>
+
+	<!-- the same without its focus zoom -->
+	<include name="OrchardPillFlat">
+		<param name="height">64</param>
+		<param name="font">o_button</param>
+		<definition>
+			<height>$PARAM[height]</height>
+			<font>$PARAM[font]</font>
+			<align>center</align>
+			<aligny>center</aligny>
+			<textoffsetx>34</textoffsetx>
+			<textcolor>white</textcolor>
+			<focusedcolor>focus_text</focusedcolor>
+			<disabledcolor>disabled</disabledcolor>
+			<texturefocus border="34" colordiffuse="white">orchard/rr32.png</texturefocus>
+			<texturenofocus border="34">orchard/glass/button.png</texturenofocus>
+			<alttexturefocus border="34" colordiffuse="white">orchard/rr32.png</alttexturefocus>
+			<alttexturenofocus border="34">orchard/glass/button.png</alttexturenofocus>
+			<pulseonselect>false</pulseonselect>
+		</definition>
+	</include>
+
+	<!-- Row in a tvOS style list: rounded white highlight when focused -->
+	<include name="OrchardRowFocus">
+		<param name="w">900</param>
+		<param name="h">76</param>
+		<param name="id">50</param>
+		<definition>
+			<control type="image">
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="18" colordiffuse="white">orchard/rr16.png</texture>
+				<visible>Control.HasFocus($PARAM[id])</visible>
+			</control>
+			<control type="image">
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="18" colordiffuse="fill_button_dim">orchard/rr16.png</texture>
+				<visible>!Control.HasFocus($PARAM[id])</visible>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ===== Info page pieces ===== -->
+	<variable name="OrchardFolderKind">
+		<value condition="String.StartsWith(Window(home).Property(OrchardFolderPath),videodb://movies/)">$LOCALIZE[342]</value>
+		<value>$LOCALIZE[33054]</value>
+	</variable>
+	<variable name="InfoEpisodesOfShow">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">videodb://tvshows/titles/$INFO[ListItem.DBID]/-1/</value>
+	</variable>
+	<variable name="InfoEpisodesUpTo">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5221).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A[%22$INFO[Container(5221).ListItem.Episode]%22]%7D%2C%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A[%22$INFO[Container(5221).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + Integer.IsGreater(Container(5222).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5222).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A[%22$INFO[Container(5222).ListItem.Episode]%22]%7D%2C%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A[%22$INFO[Container(5222).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + Integer.IsGreater(Container(5223).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5223).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A[%22$INFO[Container(5223).ListItem.Episode]%22]%7D%2C%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A[%22$INFO[Container(5223).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+	</variable>
+	<variable name="InfoEpisodesAfter">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5221).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A[%22$INFO[Container(5221).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+	</variable>
+	<variable name="InfoEpisodesBefore">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(Container(5221).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5221).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A[%22$INFO[Container(5221).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + Integer.IsGreater(Container(5222).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5222).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A[%22$INFO[Container(5222).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !Integer.IsGreater(Container(5221).NumItems,0) + !Integer.IsGreater(Container(5222).NumItems,0) + Integer.IsGreater(Container(5223).NumItems,0)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5223).ListItem.Season]/?xsp=%7B%22rules%22%3A%7B%22or%22%3A[%7B%22field%22%3A%22episode%22%2C%22operator%22%3A%22lessthan%22%2C%22value%22%3A[%22$INFO[Container(5223).ListItem.Episode]%22]%7D]%7D%2C%22type%22%3A%22episodes%22%2C%22order%22%3A%7B%22method%22%3A%22episode%22%2C%22direction%22%3A%22ascending%22%7D%7D</value>
+	</variable>
+	<!-- episodes of the season tab on a show, else of the season the page is about -->
+	<variable name="InfoEpisodesPath">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(Container(5211).ListItem.Season)">videodb://tvshows/titles/$INFO[ListItem.DBID]/$INFO[Container(5211).ListItem.Season]/</value>
+		<value condition="String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)">videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]/$INFO[ListItem.Season]/</value>
+	</variable>
+	<!-- some scrapers store "Rated TV-MA" -->
+	<variable name="OrchardRating">
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-MA)">TV-MA</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-14)">TV-14</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-PG)">TV-PG</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-Y7)">TV-Y7</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-Y)">TV-Y</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-G)">TV-G</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated PG-13)">PG-13</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated NC-17)">NC-17</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated PG)">PG</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated G)">G</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated R)">R</value>
+		<value>$INFO[ListItem.Mpaa,]</value>
+	</variable>
+	<variable name="OrchardRatingDot">
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-MA)">  ·  TV-MA</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-14)">  ·  TV-14</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-PG)">  ·  TV-PG</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-Y7)">  ·  TV-Y7</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-Y)">  ·  TV-Y</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated TV-G)">  ·  TV-G</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated PG-13)">  ·  PG-13</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated NC-17)">  ·  NC-17</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated PG)">  ·  PG</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated G)">  ·  G</value>
+		<value condition="String.IsEqual(ListItem.Mpaa,Rated R)">  ·  R</value>
+		<value>$INFO[ListItem.Mpaa,  ·  ]</value>
+	</variable>
+	<variable name="InfoSeasonTab">
+		<value condition="String.IsEqual(ListItem.Season,0)">$LOCALIZE[31914]</value>
+		<value condition="Integer.IsGreater(ListItem.Season,0)">$LOCALIZE[20373] $INFO[ListItem.Season]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="InfoKindLine">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31898]$INFO[ListItem.Genre,  ·  ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[20338]$INFO[ListItem.Genre,  ·  ]</value>
+		<value>$VAR[InfoMetaLine]</value>
+	</variable>
+	<variable name="InfoFactsLine">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year]$INFO[ListItem.Property(TotalSeasons),  ·  , $LOCALIZE[33054]]$INFO[ListItem.Studio,  ·  ]$INFO[ListItem.Rating,  ·  $LOCALIZE[563] ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,movie)">$INFO[ListItem.Year]$VAR[OrchardDuration,  ·  ]$INFO[ListItem.Studio,  ·  ]$INFO[ListItem.Rating,  ·  $LOCALIZE[563] ]</value>
+		<value>$INFO[ListItem.Rating,$LOCALIZE[563] ]</value>
+	</variable>
+	<variable name="InfoStarring">
+		<value condition="Integer.IsGreater(Container(50).NumItems,0)">[COLOR=99FFFFFF]$LOCALIZE[31913] [/COLOR]$INFO[Container(50).ListItemAbsolute(0).Label]$INFO[Container(50).ListItemAbsolute(1).Label,$COMMA ]$INFO[Container(50).ListItemAbsolute(2).Label,$COMMA ][CR]</value>
+	</variable>
+	<variable name="InfoDirectedBy">
+		<value condition="!String.IsEmpty(ListItem.Director)">[COLOR=99FFFFFF]$LOCALIZE[20339] [/COLOR]$INFO[ListItem.Director]</value>
+	</variable>
+	<!-- episode card of the Apple TV product page: number, title, description and length over the picture -->
+	<!-- a title that is only "Episode N" already gives the number: it takes the place of the number line -->
+	<include name="InfoEpisodeText">
+		<param name="scroll">false</param>
+		<definition>
+		<control type="group">
+			<visible>![[String.StartsWith(ListItem.Title,$LOCALIZE[20359] ) | String.StartsWith(ListItem.Title,Episode )] + String.EndsWith(ListItem.Title,ListItem.Episode)]</visible>
+						<control type="label">
+							<left>18</left>
+							<top>337</top>
+							<width>524</width>
+							<height>28</height>
+							<font>o_caption2</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>[UPPERCASE]$INFO[ListItem.Episode,$LOCALIZE[20359] ][/UPPERCASE]</label>
+						</control>
+						<control type="label">
+							<left>18</left>
+							<top>366</top>
+							<width>524</width>
+							<height>38</height>
+							<font>o_callout</font>
+							<textcolor>white</textcolor>
+							<label>$INFO[ListItem.Title]</label>
+						</control>
+						<control type="textbox">
+							<left>18</left>
+							<top>414</top>
+							<width>524</width>
+							<height>110</height>
+							<font>o_small</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>$INFO[ListItem.Plot]</label>
+							<visible>![$PARAM[scroll]]</visible>
+						</control>
+						<control type="textbox">
+							<left>18</left>
+							<top>414</top>
+							<width>524</width>
+							<height>110</height>
+							<font>o_small</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>$INFO[ListItem.Plot]</label>
+							<autoscroll delay="2500" time="2200" repeat="4000">$PARAM[scroll]</autoscroll>
+							<visible>$PARAM[scroll]</visible>
+						</control>
+						<control type="label">
+							<left>18</left>
+							<top>532</top>
+							<width>524</width>
+							<height>32</height>
+							<font>o_small</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>$INFO[ListItem.Premiered]$VAR[OrchardRatingDot]</label>
+						</control>
+		</control>
+		<control type="group">
+			<visible>[String.StartsWith(ListItem.Title,$LOCALIZE[20359] ) | String.StartsWith(ListItem.Title,Episode )] + String.EndsWith(ListItem.Title,ListItem.Episode)</visible>
+						<control type="label">
+							<left>18</left>
+							<top>337</top>
+							<width>524</width>
+							<height>38</height>
+							<font>o_callout</font>
+							<textcolor>white</textcolor>
+							<label>$INFO[ListItem.Title]</label>
+						</control>
+						<control type="textbox">
+							<left>18</left>
+							<top>385</top>
+							<width>524</width>
+							<height>110</height>
+							<font>o_small</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>$INFO[ListItem.Plot]</label>
+							<visible>![$PARAM[scroll]]</visible>
+						</control>
+						<control type="textbox">
+							<left>18</left>
+							<top>385</top>
+							<width>524</width>
+							<height>110</height>
+							<font>o_small</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>$INFO[ListItem.Plot]</label>
+							<autoscroll delay="2500" time="2200" repeat="4000">$PARAM[scroll]</autoscroll>
+							<visible>$PARAM[scroll]</visible>
+						</control>
+						<control type="label">
+							<left>18</left>
+							<top>503</top>
+							<width>524</width>
+							<height>32</height>
+							<font>o_small</font>
+							<textcolor>99FFFFFF</textcolor>
+							<label>$INFO[ListItem.Premiered]$VAR[OrchardRatingDot]</label>
+						</control>
+		</control>
+		</definition>
+	</include>
+	<include name="InfoEpisodeCards">
+		<itemlayout width="600" height="598">
+			<control type="group">
+				<left>80</left>
+				<top>20</top>
+						<control type="image">
+							<width>560</width>
+							<height>315</height>
+							<texture border="18" colordiffuse="fill_card">orchard/rr16.png</texture>
+						</control>
+						<control type="image">
+							<width>560</width>
+							<height>315</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="orchard/masks/episode.png" background="true">$VAR[OrchardLandscapeArt]</texture>
+						</control>
+						<control type="image">
+							<width>560</width>
+							<height>315</height>
+							<texture>orchard/masks/episode_shade.png</texture>
+						</control>
+						<control type="image">
+							<left>18</left>
+							<top>275</top>
+							<width>22</width>
+							<height>22</height>
+							<texture colordiffuse="CCFFFFFF">orchard/side/play.png</texture>
+						</control>
+						<control type="label">
+							<left>48</left>
+							<top>270</top>
+							<width>130</width>
+							<height>32</height>
+							<font>o_caption1</font>
+							<textcolor>CCFFFFFF</textcolor>
+							<label>$VAR[OrchardDuration]</label>
+						</control>
+						<control type="progress">
+							<left>160</left>
+							<top>283</top>
+							<width>330</width>
+							<height>6</height>
+							<info>ListItem.PercentPlayed</info>
+							<texturebg border="3" colordiffuse="59FFFFFF">orchard/bar.png</texturebg>
+							<midtexture border="3" colordiffuse="FFFFFFFF">orchard/bar.png</midtexture>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)</visible>
+						</control>
+						<control type="group">
+							<left>510</left>
+							<top>265</top>
+							<visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+							<control type="image">
+								<width>34</width>
+								<height>34</height>
+								<texture colordiffuse="E6FFFFFF">orchard/circle48.png</texture>
+							</control>
+							<control type="image">
+								<left>6</left>
+								<top>6</top>
+								<width>22</width>
+								<height>22</height>
+								<texture colordiffuse="focus_text">orchard/check.png</texture>
+							</control>
+						</control>
+						<include>InfoEpisodeText</include>
+			</control>
+		</itemlayout>
+		<focusedlayout width="600" height="598">
+			<control type="group">
+				<left>80</left>
+				<top>20</top>
+				<animation type="Focus" reversible="false"><effect type="zoom" start="100" end="104" time="220" tween="cubic" easing="out" center="280,157" /></animation>
+				<animation type="UnFocus" reversible="false"><effect type="zoom" start="104" end="100" time="180" tween="cubic" easing="out" center="280,157" /></animation>
+						<control type="image">
+							<width>560</width>
+							<height>315</height>
+							<texture border="18" colordiffuse="fill_card">orchard/rr16.png</texture>
+						</control>
+						<control type="image">
+							<width>560</width>
+							<height>315</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="orchard/masks/episode.png" background="true">$VAR[OrchardLandscapeArt]</texture>
+						</control>
+						<control type="image">
+							<width>560</width>
+							<height>315</height>
+							<texture>orchard/masks/episode_shade.png</texture>
+						</control>
+						<control type="image">
+							<left>18</left>
+							<top>275</top>
+							<width>22</width>
+							<height>22</height>
+							<texture colordiffuse="CCFFFFFF">orchard/side/play.png</texture>
+						</control>
+						<control type="label">
+							<left>48</left>
+							<top>270</top>
+							<width>130</width>
+							<height>32</height>
+							<font>o_caption1</font>
+							<textcolor>CCFFFFFF</textcolor>
+							<label>$VAR[OrchardDuration]</label>
+						</control>
+						<control type="progress">
+							<left>160</left>
+							<top>283</top>
+							<width>330</width>
+							<height>6</height>
+							<info>ListItem.PercentPlayed</info>
+							<texturebg border="3" colordiffuse="59FFFFFF">orchard/bar.png</texturebg>
+							<midtexture border="3" colordiffuse="FFFFFFFF">orchard/bar.png</midtexture>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)</visible>
+						</control>
+						<control type="group">
+							<left>510</left>
+							<top>265</top>
+							<visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+							<control type="image">
+								<width>34</width>
+								<height>34</height>
+								<texture colordiffuse="E6FFFFFF">orchard/circle48.png</texture>
+							</control>
+							<control type="image">
+								<left>6</left>
+								<top>6</top>
+								<width>22</width>
+								<height>22</height>
+								<texture colordiffuse="focus_text">orchard/check.png</texture>
+							</control>
+						</control>
+				<control type="image">
+					<width>560</width>
+					<height>315</height>
+					<texture border="18" colordiffuse="white">orchard/rr16_outline.png</texture>
+					<visible>Control.HasFocus(5212)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<left>80</left>
+				<top>20</top>
+				<animation effect="slide" start="0,0" end="0,8" time="200" tween="cubic" easing="out" condition="Control.HasFocus(5212)">Conditional</animation>
+						<include content="InfoEpisodeText">
+							<param name="scroll" value="Control.HasFocus(5212)" />
+						</include>
+			</control>
+		</focusedlayout>
+	</include>
+	<variable name="InfoShowButtonLabel">
+		<value condition="!String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[1024]</value>
+		<value condition="Integer.IsGreater(Container(5221).NumItems,0)">$LOCALIZE[31823]$INFO[Container(5221).ListItem.Season, S]$INFO[Container(5221).ListItem.Episode, E]</value>
+		<value condition="Container(5221).IsUpdating | Container(5222).IsUpdating | Container(5223).IsUpdating">$LOCALIZE[31822]</value>
+		<value condition="Integer.IsGreater(Container(5222).NumItems,0)">$LOCALIZE[31822]$INFO[Container(5222).ListItem.Season, S]$INFO[Container(5222).ListItem.Episode, E]</value>
+		<value condition="Integer.IsGreater(Container(5223).NumItems,0)">$LOCALIZE[31912]$INFO[Container(5223).ListItem.Season, S]$INFO[Container(5223).ListItem.Episode, E]</value>
+		<value>$LOCALIZE[1024]</value>
+	</variable>
+	<variable name="InfoBrowsePath">
+		<value condition="String.IsEqual(ListItem.DBType,set)">videodb://movies/sets/$INFO[ListItem.DBID]/</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]/$INFO[ListItem.Season]/</value>
+		<value>videodb://tvshows/titles/$INFO[ListItem.DBID]/</value>
+	</variable>
+	<variable name="InfoPlayButtonLabel">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)">$LOCALIZE[1024]</value>
+		<value condition="ListItem.IsResumable">$LOCALIZE[31823]</value>
+		<value>$LOCALIZE[31822]</value>
+	</variable>
+	<variable name="InfoPlayButtonIcon">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)">orchard/chevron.png</value>
+		<value>osd/fullscreen/buttons/play.png</value>
+	</variable>
+	<variable name="InfoButtonHint">
+		<value condition="Control.HasFocus(11)">$LOCALIZE[20410]</value>
+		<value condition="Control.HasFocus(7)">$LOCALIZE[38023]$INFO[ListItem.UserRating,  ·  ]</value>
+		<value condition="Control.HasFocus(14)">$LOCALIZE[40000]</value>
+		<value condition="Control.HasFocus(15)">$LOCALIZE[40211]</value>
+		<value condition="Control.HasFocus(443)">$LOCALIZE[20457]$INFO[ListItem.Set,  ·  ]</value>
+		<value condition="Control.HasFocus(13)">$LOCALIZE[31123]</value>
+		<value condition="Control.HasFocus(10)">$LOCALIZE[13511]</value>
+		<value condition="Control.HasFocus(6)">$LOCALIZE[184]</value>
+	</variable>
+	<variable name="InfoQualityLine">
+		<value condition="String.IsEqual(ListItem.VideoResolution,4K) + String.IsEqual(ListItem.HdrType,dolbyvision)">  ·  4K  ·  Dolby Vision</value>
+		<value condition="String.IsEqual(ListItem.VideoResolution,4K) + !String.IsEmpty(ListItem.HdrType)">  ·  4K  ·  HDR</value>
+		<value condition="String.IsEqual(ListItem.VideoResolution,4K)">  ·  4K</value>
+		<value condition="!String.IsEmpty(ListItem.HdrType)">  ·  HDR</value>
+		<value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.IsEqual(ListItem.VideoResolution,720)">  ·  HD</value>
+	</variable>
+	<variable name="InfoCreditsLine">
+		<value condition="!String.IsEmpty(ListItem.Director)">$INFO[ListItem.Director,$LOCALIZE[20339]: ]$INFO[ListItem.Studio,  ·  ]$INFO[ListItem.Rating,  ·  $LOCALIZE[563] ]</value>
+		<value>$INFO[ListItem.Studio]$INFO[ListItem.Rating,  ·  $LOCALIZE[563] ]</value>
+	</variable>
+
+
+	<!-- Facts line for the product page: the rating moves into a badge -->
+	<variable name="InfoMetaLine">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]$INFO[ListItem.Season,  ·  $LOCALIZE[20373] ,]$INFO[ListItem.Episode,  ·  $LOCALIZE[20359] ,]$VAR[OrchardDuration,  ·  ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.TVShowTitle]$INFO[ListItem.Property(TotalEpisodes),  ·  , $LOCALIZE[20360]]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Genre]$INFO[ListItem.Year,  ·  ]$INFO[ListItem.Property(TotalSeasons),  ·  , $LOCALIZE[33054]]</value>
+		<value>$INFO[ListItem.Genre]$INFO[ListItem.Year,  ·  ]$VAR[OrchardDuration,  ·  ]</value>
+	</variable>
+	<!-- Small outlined badge (rating, 4K, HDR, audio) -->
+	<include name="InfoBadge">
+		<param name="visible">true</param>
+		<definition>
+			<control type="button">
+				<top>3</top>
+				<width>auto</width>
+				<height>34</height>
+				<label>$PARAM[label]</label>
+				<font>o_caption2</font>
+				<textoffsetx>11</textoffsetx>
+				<aligny>center</aligny>
+				<textcolor>D9FFFFFF</textcolor>
+				<disabledcolor>D9FFFFFF</disabledcolor>
+				<texturefocus border="10" colordiffuse="8CFFFFFF">orchard/rr8_outline.png</texturefocus>
+				<texturenofocus border="10" colordiffuse="8CFFFFFF">orchard/rr8_outline.png</texturenofocus>
+				<enable>false</enable>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<variable name="InfoKindLabel">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31898]  ·  </value>
+	</variable>
+	<variable name="InfoResolutionBadge">
+		<value condition="String.IsEqual(ListItem.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,8K)">4K</value>
+		<value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.IsEqual(ListItem.VideoResolution,720)">HD</value>
+		<value condition="!String.IsEmpty(ListItem.VideoResolution)">SD</value>
+	</variable>
+	<variable name="InfoHdrBadge">
+		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision</value>
+		<value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
+		<value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
+		<value condition="!String.IsEmpty(ListItem.HdrType)">HDR</value>
+	</variable>
+	<variable name="InfoAudioBadge">
+		<value condition="String.Contains(ListItem.AudioCodec,atmos)">Dolby Atmos</value>
+		<value condition="String.IsEqual(ListItem.AudioChannels,8)">7.1</value>
+		<value condition="String.IsEqual(ListItem.AudioChannels,6)">5.1</value>
+		<value condition="String.IsEqual(ListItem.AudioChannels,2)">Stereo</value>
+	</variable>
+	<variable name="InfoEpisodesHeader">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,$LOCALIZE[20373] ,]</value>
+		<value>$LOCALIZE[31820]</value>
+	</variable>
+
+	<!-- Round icon button; its name shows underneath the row when focused -->
+	<include name="InfoRoundButton">
+		<param name="visible">true</param>
+		<param name="onclick_1">noop</param>
+		<param name="onclick_2">noop</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>76</width>
+				<height>76</height>
+				<top>10</top>
+				<label>$PARAM[label]</label>
+				<font>o_tiny</font>
+				<textcolor>00FFFFFF</textcolor>
+				<focusedcolor>00FFFFFF</focusedcolor>
+				<disabledcolor>00FFFFFF</disabledcolor>
+				<texturefocus colordiffuse="white">orchard/circle96.png</texturefocus>
+				<texturenofocus>orchard/glass/circle.png</texturenofocus>
+				<radioposx>20</radioposx>
+				<radioposy>20</radioposy>
+				<radiowidth>36</radiowidth>
+				<radioheight>36</radioheight>
+				<textureradioofffocus colordiffuse="focus_text">$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="white">$PARAM[icon]</textureradiooffnofocus>
+				<textureradioonfocus colordiffuse="focus_text">$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="white">$PARAM[icon]</textureradioonnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+				<onclick>$PARAM[onclick_1]</onclick>
+				<onclick>$PARAM[onclick_2]</onclick>
+				<visible>$PARAM[visible]</visible>
+				<animation effect="zoom" start="100" end="112" time="200" tween="cubic" easing="out" center="auto" reversible="false">Focus</animation>
+				<animation effect="zoom" start="112" end="100" time="160" tween="cubic" easing="out" center="auto" reversible="false">UnFocus</animation>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Round cast photo -->
+	<include name="InfoCastItem">
+		<param name="color">text_secondary</param>
+		<param name="labels">true</param>
+		<definition>
+			<control type="image">
+				<left>40</left>
+				<top>30</top>
+				<width>140</width>
+				<height>140</height>
+				<texture colordiffuse="fill_card">orchard/circle96.png</texture>
+			</control>
+			<control type="image">
+				<left>75</left>
+				<top>65</top>
+				<width>70</width>
+				<height>70</height>
+				<texture colordiffuse="66FFFFFF">DefaultActor.png</texture>
+			</control>
+			<!-- a portrait is narrower than the circle once zoomed out: its own mirrored edges fill the sides -->
+			<control type="image">
+				<left>-69</left>
+				<top>30</top>
+				<width>120</width>
+				<height>140</height>
+				<aspectratio aligny="top" scalediffuse="false">scale</aspectratio>
+				<texture flipx="true" diffuse="orchard/masks/cast_l.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+			</control>
+			<control type="image">
+				<left>169</left>
+				<top>30</top>
+				<width>120</width>
+				<height>140</height>
+				<aspectratio aligny="top" scalediffuse="false">scale</aspectratio>
+				<texture flipx="true" diffuse="orchard/masks/cast_r.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+			</control>
+			<control type="image">
+				<left>50</left>
+				<top>30</top>
+				<width>120</width>
+				<height>140</height>
+				<aspectratio aligny="top" scalediffuse="false">scale</aspectratio>
+				<texture diffuse="orchard/masks/cast.png" background="true">$INFO[ListItem.Art(thumb)]</texture>
+			</control>
+		</definition>
+	</include>
+	<include name="InfoCastLabels">
+		<param name="color">text_secondary</param>
+		<definition>
+			<control type="label">
+				<left>10</left>
+				<top>186</top>
+				<width>200</width>
+				<height>30</height>
+				<align>center</align>
+				<font>o_caption</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>10</left>
+				<top>216</top>
+				<width>200</width>
+				<height>28</height>
+				<align>center</align>
+				<font>o_tiny</font>
+				<textcolor>text_tertiary</textcolor>
+				<label>$INFO[ListItem.Label2]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ===== Player ===== -->
+	<variable name="OSDTitle">
+		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.Title]</value>
+		<value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.Title]</value>
+		<value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.Title]</value>
+		<value>$INFO[Player.Title]</value>
+	</variable>
+	<variable name="OSDSubTitle">
+		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  $LOCALIZE[20373] ,]$INFO[VideoPlayer.Episode,  ·  $LOCALIZE[20359] ,]</value>
+		<value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.ChannelNumberLabel,,  ]$INFO[VideoPlayer.ChannelName]</value>
+		<value condition="Player.HasAudio">$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album,  ·  ]</value>
+		<value>$INFO[VideoPlayer.Year]</value>
+	</variable>
+	<variable name="OSDElapsed">
+		<value condition="VideoPlayer.Content(LiveTV) + VideoPlayer.HasEPG">$INFO[PVR.EpgEventElapsedTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="OSDRemaining">
+		<value condition="VideoPlayer.Content(LiveTV) + VideoPlayer.HasEPG">-$INFO[PVR.EpgEventRemainingTime]</value>
+		<value condition="!String.IsEmpty(Player.TimeRemaining)">-$INFO[Player.TimeRemaining]</value>
+	</variable>
+	<variable name="OSDButtonHint">
+		<value condition="Control.HasFocus(804)">$LOCALIZE[10822]</value>
+		<value condition="Control.HasFocus(70040)">$LOCALIZE[14301]</value>
+		<value condition="Control.HasFocus(70041)">$LOCALIZE[19069]</value>
+		<value condition="Control.HasFocus(608)">$LOCALIZE[264]</value>
+		<value condition="Control.HasFocus(600)">$LOCALIZE[210]</value>
+		<value condition="Control.HasFocus(602) + Player.Paused">$LOCALIZE[208]</value>
+		<value condition="Control.HasFocus(602)">$LOCALIZE[31835]</value>
+		<value condition="Control.HasFocus(607)">$LOCALIZE[209]</value>
+		<value condition="Control.HasFocus(70046)">$LOCALIZE[287]</value>
+		<value condition="Control.HasFocus(70048)">$LOCALIZE[31840]</value>
+		<value condition="Control.HasFocus(70044)">$LOCALIZE[298]</value>
+		<value condition="Control.HasFocus(70042)">$LOCALIZE[559]</value>
+		<value condition="Control.HasFocus(70045)">$LOCALIZE[10550]</value>
+		<value condition="Control.HasFocus(70047)">$LOCALIZE[36501]</value>
+		<value condition="Control.HasFocus(70043)">$LOCALIZE[14116]</value>
+		<value condition="Control.HasFocus(603)">$LOCALIZE[31836]</value>
+	</variable>
+	<include name="OSDRoundButtonLook">
+		<width>80</width>
+		<height>80</height>
+		<top>10</top>
+		<label></label>
+		<font>o_tiny</font>
+		<texturefocus colordiffuse="white">orchard/circle96.png</texturefocus>
+		<texturenofocus>orchard/glass/circle.png</texturenofocus>
+		<radioposx>20</radioposx>
+		<radioposy>20</radioposy>
+		<radiowidth>40</radiowidth>
+		<radioheight>40</radioheight>
+		<animation effect="zoom" start="100" end="112" time="200" tween="cubic" easing="out" center="auto" reversible="false">Focus</animation>
+		<animation effect="zoom" start="112" end="100" time="160" tween="cubic" easing="out" center="auto" reversible="false">UnFocus</animation>
+	</include>
+	<include name="OSDRoundButton">
+		<param name="visible">true</param>
+		<param name="onclick2">noop</param>
+		<param name="onclick3">noop</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<include>OSDRoundButtonLook</include>
+				<textureradioonfocus colordiffuse="focus_text">$PARAM[icon]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="white">$PARAM[icon]</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="focus_text">$PARAM[icon]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="white">$PARAM[icon]</textureradiooffnofocus>
+				<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+				<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+				<onclick>$PARAM[onclick]</onclick>
+				<onclick>$PARAM[onclick2]</onclick>
+				<onclick>$PARAM[onclick3]</onclick>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+</includes>

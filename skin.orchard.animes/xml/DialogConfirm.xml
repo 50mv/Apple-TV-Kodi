@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard alert / confirmation (also used for progress), in the style of a tvOS alert. -->
+<window>
+	<include>Animation_DialogPopupOpenClose</include>
+	<depth>DepthDialog+</depth>
+	<controls>
+		<control type="group">
+			<centertop>50%</centertop>
+			<centerleft>50%</centerleft>
+			<width>960</width>
+			<height>460</height>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="960" />
+				<param name="height" value="460" />
+				<param name="header_label" value="" />
+				<param name="header_id" value="91" />
+			</include>
+			<control type="label" id="1">
+				<left>60</left>
+				<top>36</top>
+				<width>840</width>
+				<height>56</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>o_title_s</font>
+			</control>
+			<control type="textbox" id="9">
+				<left>70</left>
+				<top>104</top>
+				<width>820</width>
+				<height>180</height>
+				<align>center</align>
+				<font>o_body</font>
+				<textcolor>E6FFFFFF</textcolor>
+				<label></label>
+				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<control type="progress" id="20">
+				<left>90</left>
+				<top>300</top>
+				<width>780</width>
+				<height>10</height>
+				<info>System.Progressbar</info>
+			</control>
+			<control type="grouplist" id="9000">
+				<orientation>horizontal</orientation>
+				<left>40</left>
+				<top>344</top>
+				<width>880</width>
+				<height>90</height>
+				<align>center</align>
+				<itemgap>20</itemgap>
+				<control type="button" id="11">
+					<include content="OrchardPill">
+						<param name="height" value="72" />
+					</include>
+					<width>270</width>
+					<label></label>
+				</control>
+				<control type="button" id="10">
+					<include content="OrchardPill">
+						<param name="height" value="72" />
+					</include>
+					<width>270</width>
+					<label></label>
+				</control>
+				<control type="button" id="12">
+					<include content="OrchardPill">
+						<param name="height" value="72" />
+					</include>
+					<width>270</width>
+					<label></label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Orchard power menu: stacked pill buttons, like tvOS's sleep prompt. -->
+<window>
+	<defaultcontrol>9000</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<controls>
+		<control type="image">
+			<left>-2000</left>
+			<top>-2000</top>
+			<width>6000</width>
+			<height>6000</height>
+			<texture colordiffuse="CC000000">orchard/white.png</texture>
+		</control>
+		<control type="button">
+			<left>-2000</left>
+			<top>-2000</top>
+			<width>6000</width>
+			<height>6000</height>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<width>640</width>
+			<top>200</top>
+			<control type="image">
+				<left>260</left>
+				<width>120</width>
+				<height>120</height>
+				<texture>orchard/glyphs/power.png</texture>
+			</control>
+			<control type="label" id="2">
+				<top>140</top>
+				<width>640</width>
+				<height>60</height>
+				<align>center</align>
+				<font>o_title</font>
+				<label>$LOCALIZE[31800]</label>
+			</control>
+			<control type="list" id="9000">
+				<left>-30</left>
+				<top>230</top>
+				<width>700</width>
+				<height>620</height>
+				<onleft>9000</onleft>
+				<onright>9000</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout height="92" width="700">
+					<control type="image">
+						<left>30</left>
+						<width>640</width>
+						<height>76</height>
+						<texture border="38" colordiffuse="fill_button">orchard/rr32.png</texture>
+					</control>
+					<control type="label">
+						<left>30</left>
+						<width>640</width>
+						<height>76</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>o_button</font>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout height="92" width="700">
+					<control type="group">
+						<animation type="Focus" reversible="false"><effect type="zoom" start="100" end="105" time="200" tween="cubic" easing="out" center="350,38" /></animation>
+						<animation type="UnFocus" reversible="false"><effect type="zoom" start="105" end="100" time="160" center="350,38" /></animation>
+						<control type="image">
+							<left>30</left>
+							<width>640</width>
+							<height>76</height>
+							<texture border="38" colordiffuse="white">orchard/rr32.png</texture>
+						</control>
+						<control type="label">
+							<left>30</left>
+							<width>640</width>
+							<height>76</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>o_button</font>
+							<textcolor>focus_text</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>$LOCALIZE[13012]</label>
+						<onclick>Quit()</onclick>
+						<visible>System.ShowExitButton</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13016]</label>
+						<onclick>Powerdown()</onclick>
+						<visible>System.CanPowerDown</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[20150]</label>
+						<onclick>AlarmClock(shutdowntimer,Shutdown())</onclick>
+						<visible>!System.HasAlarm(shutdowntimer)</visible>
+						<visible>System.CanPowerDown | System.CanSuspend | System.CanHibernate</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[20151] $INFO[System.AlarmPos,(,)]</label>
+						<onclick>CancelAlarm(shutdowntimer)</onclick>
+						<visible>System.HasAlarm(shutdowntimer)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13011]</label>
+						<onclick>Dialog.Close(shutdownmenu)</onclick>
+						<onclick>Suspend()</onclick>
+						<visible>System.CanSuspend</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13010]</label>
+						<onclick>Dialog.Close(shutdownmenu)</onclick>
+						<onclick>Hibernate()</onclick>
+						<visible>System.CanHibernate</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13013]</label>
+						<onclick>Reset()</onclick>
+						<visible>System.CanReboot</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[20126] $INFO[system.profilename]</label>
+						<onclick>dialog.close(all,true)</onclick>
+						<onclick>System.LogOff</onclick>
+						<visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible>
+						<visible>System.Loggedon</visible>
+					</item>
+					<item>
+						<label>$VAR[MasterModeLabel]</label>
+						<onclick>mastermode</onclick>
+						<visible>System.HasLocks</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13017]</label>
+						<onclick>InhibitIdleShutdown(true)</onclick>
+						<visible>System.HasShutdown +!System.IdleShutdownInhibited</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[13018]</label>
+						<onclick>InhibitIdleShutdown(false)</onclick>
+						<visible>System.HasShutdown + System.IdleShutdownInhibited</visible>
+					</item>
+				</content>
+			</control>
+		</control>
+	</controls>
+</window>

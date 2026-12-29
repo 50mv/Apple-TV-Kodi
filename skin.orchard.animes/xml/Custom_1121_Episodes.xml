@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Episodes of a season.
+     Shown here instead of the library window, so there is no ".." entry whatever Kodi's "Show parent folder items" says. -->
+<window type="window" id="1121">
+	<defaultcontrol always="false">1253</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>OrchardMediaBackground</include>
+		<control type="group">
+			<include>OrchardViewAnim</include>
+			<control type="panel" id="1253">
+				<left>40</left>
+				<top>130</top>
+				<width>1840</width>
+				<height>950</height>
+				<onup>noop</onup>
+				<ondown>noop</ondown>
+				<scrolltime tween="cubic" easing="out">380</scrolltime>
+				<preloaditems>2</preloaditems>
+				<!-- a widget plays one item only; with this setting the rest of the season is queued as well, except after a resumed episode: Kodi cannot combine resume and playoffset -->
+				<onclick condition="Skin.HasSetting(orchard_autonext) + !ListItem.IsResumable">PlayMedia("$INFO[Window(home).Property(OrchardSeasonPath)]",isdir,playoffset=$INFO[Container(1253).CurrentItem],noresume)</onclick>
+				<include content="HomeRow_landscape">
+					<param name="id" value="1253" />
+				</include>
+				<content target="videos" sortby="episode" sortorder="ascending">$INFO[Window(home).Property(OrchardSeasonPath)]</content>
+			</control>
+		</control>
+		<control type="group">
+			<left>80</left>
+			<top>48</top>
+			<control type="label">
+				<width>1300</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>o_title3</font>
+				<shadowcolor>text_shadow</shadowcolor>
+				<label>$INFO[Window(home).Property(OrchardFolderTitle)]</label>
+			</control>
+			<control type="label">
+				<top>64</top>
+				<width>1300</width>
+				<height>34</height>
+				<font>o_caption1</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(OrchardSeasonTitle)]$INFO[Container(1253).NumItems,  ·  , $LOCALIZE[31820]]</label>
+			</control>
+		</control>
+		<include>OrchardClock</include>
+	</controls>
+</window>
