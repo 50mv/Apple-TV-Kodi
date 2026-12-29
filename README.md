@@ -12,6 +12,7 @@
 
 - **A separate anime section**: featured banner, resume row, genres and full list. Anime no longer show up under TV shows. [It needs a scraper that handles anime](#the-anime-section).
 - **Apple TV style show pages**: season tabs, with the episodes right below and ready to play, then the cast.
+- **Genres that lead straight to the show page**: picking a TV show or an anime in a genre opens its main page, not yet another season list.
 - **A main button that plays the right episode**: the one in progress, else the first unwatched.
 - **Resume rows** with progress for movies, TV shows and anime on the home page.
 - **A sidebar** with the Kodi profile and the time.
