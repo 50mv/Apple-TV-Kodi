@@ -131,7 +131,8 @@
 				<include content="OSDRoundButton">
 					<param name="id" value="70043" />
 					<param name="icon" value="osd/fullscreen/buttons/information.png" />
-					<param name="onclick" value="Info" />
+					<param name="onclick" value="Dialog.Close(videoosd)" />
+					<param name="onclick2" value="ActivateWindow(fullscreeninfo)" />
 				</include>
 				<include content="OSDRoundButton">
 					<param name="id" value="603" />

@@ -20,6 +20,51 @@
 				<texture>orchard/gradients/bottom.png</texture>
 			</control>
 
+			<!-- info panel: poster, facts and description, opened by the Info button or the I key -->
+			<control type="group">
+				<visible>[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + !Player.ChannelPreviewActive</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<control type="image">
+					<left>80</left>
+					<top>470</top>
+					<width>1760</width>
+					<height>328</height>
+					<texture border="46">orchard/glass/panel.png</texture>
+				</control>
+				<control type="image">
+					<left>108</left>
+					<top>498</top>
+					<width>181</width>
+					<height>272</height>
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="orchard/masks/info_poster.png" background="true">$VAR[OSDInfoPoster]</texture>
+				</control>
+				<control type="group">
+					<left>108</left>
+					<animation effect="slide" end="217,0" time="0" condition="!String.IsEmpty(Player.Art(poster)) | !String.IsEmpty(Player.Art(tvshow.poster))">Conditional</animation>
+					<control type="label">
+						<left>4</left>
+						<top>500</top>
+						<width>1470</width>
+						<height>36</height>
+						<aligny>center</aligny>
+						<font>o_caption</font>
+						<textcolor>text_secondary</textcolor>
+						<label>$VAR[OSDInfoFacts]</label>
+					</control>
+					<control type="textbox">
+						<left>4</left>
+						<top>548</top>
+						<width>1470</width>
+						<height>218</height>
+						<font>o_body_m</font>
+						<textcolor>D9FFFFFF</textcolor>
+						<label fallback="19055">$INFO[VideoPlayer.Plot]</label>
+						<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+					</control>
+				</control>
+			</control>
+
 			<!-- title -->
 			<control type="group">
 				<left>80</left>

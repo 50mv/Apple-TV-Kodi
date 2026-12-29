@@ -948,6 +948,31 @@
 	</include>
 
 	<!-- ===== Player ===== -->
+	<variable name="OSDInfoPoster">
+		<value condition="!String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
+		<value>$INFO[Player.Art(poster)]</value>
+	</variable>
+	<variable name="OSDInfoFacts">
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.Genre]</value>
+		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.Premiered]$INFO[VideoPlayer.Genre,  ·  ]$VAR[OSDInfoRating,  ·  ]</value>
+		<!-- films: the year already stands above the title -->
+		<value condition="!String.IsEmpty(VideoPlayer.Genre)">$INFO[VideoPlayer.Genre]$VAR[OSDInfoRating,  ·  ]</value>
+		<value>$VAR[OSDInfoRating]</value>
+	</variable>
+	<variable name="OSDInfoRating">
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated TV-MA)">TV-MA</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated TV-14)">TV-14</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated TV-PG)">TV-PG</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated TV-Y7)">TV-Y7</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated TV-Y)">TV-Y</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated TV-G)">TV-G</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated PG-13)">PG-13</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated NC-17)">NC-17</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated PG)">PG</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated G)">G</value>
+		<value condition="String.IsEqual(VideoPlayer.mpaa,Rated R)">R</value>
+		<value>$INFO[VideoPlayer.mpaa]</value>
+	</variable>
 	<variable name="OSDTitle">
 		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.Title]</value>
 		<value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.Title]</value>

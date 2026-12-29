@@ -1,3 +1,6 @@
+[B]0.4.12 (Orchard Animes, modified 2026-12-29)[/B]
+- Player: the Info button and the I key now open a panel with the poster, genre, rating and description. The window was empty before.
+
 [B]0.4.11 (Orchard Animés, modified 2026-12-29)[/B]
 - Banner: centred button, "..." at the end of a cut description, even spacing, rating in its frame.
 - Lengths over an hour read "2 h 07".

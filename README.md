@@ -16,6 +16,7 @@
 - **A main button that plays the right episode**: the one in progress, else the first unwatched.
 - **Resume rows** with progress for movies, TV shows and anime on the home page.
 - **A sidebar** with the Kodi profile and the time.
+- **An info panel in the player**: poster, genre, rating and description, over the video.
 - **Episode chaining** within a season (optional, off by default).
 
 | Sidebar | Anime |
