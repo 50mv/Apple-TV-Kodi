@@ -1,6 +1,7 @@
 [B]0.4.11 (Orchard Animés, modified 2026-12-29)[/B]
 - Banner: centred button, "..." at the end of a cut description, even spacing, rating in its frame.
 - Lengths over an hour read "2 h 07".
+- The skin is now named "Orchard Animes", without the accent.
 
 [B]0.4.10 (Orchard Animés, modified 2026-12-29)[/B]
 - Sidebar: spacing taken from the Apple TV app (profile, rows, alignment). Rows get tighter above 10 entries.
