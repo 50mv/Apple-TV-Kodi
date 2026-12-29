@@ -10,7 +10,7 @@
 
 ## What it adds to Orchard
 
-- **A separate anime section**: featured banner, resume row, genres and full list. Anime no longer show up under TV shows.
+- **A separate anime section**: featured banner, resume row, genres and full list. Anime no longer show up under TV shows. [It needs a scraper that handles anime](#the-anime-section).
 - **Apple TV style show pages**: season tabs, with the episodes right below and ready to play, then the cast.
 - **A main button that plays the right episode**: the one in progress, else the first unwatched.
 - **Resume rows** with progress for movies, TV shows and anime on the home page.
@@ -34,9 +34,20 @@
 
 There are no automatic updates: to change version, install the new zip the same way.
 
-### Separating anime
+## The anime section
 
-The skin recognises anime by **folder name**, which must start with `Anime` or `Animé` (for example `/Media/Anime/My show/`). Add that folder to Kodi as a normal TV show source.
+> [!IMPORTANT]
+> **This section needs a scraper add-on that handles anime, and the skin does not include one.** It only shows what Kodi has scraped into its library. If you have no such scraper, turn the section off (see below).
+
+**To use it**
+
+1. Install a scraper add-on that handles anime.
+2. Put your anime in a folder whose name starts with `Anime` or `Animé` (for example `/Media/Anime/My show/`): the skin recognises them by that folder name.
+3. Add that folder to Kodi as a TV show source, choose the scraper, and let Kodi scan it.
+
+**To turn it off**
+
+Go to **Settings → Skin settings → Main menu items**, and turn off **Animés**. This removes it from the sidebar. Shows stored in an `Anime…` folder still stay out of the TV Shows page: rename the folder if you want them there.
 
 ## Tested on
 
